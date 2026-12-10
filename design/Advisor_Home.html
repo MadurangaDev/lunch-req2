@@ -1,0 +1,1446 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advisor Home — Lunch Request Manager</title>
+  <style data-stitch-original-href="35965befd909750b===../../assets/app.css">/* Lunch Request Manager — Offline Compiled Design System Stylesheet */
+/* Zero external requests. Uses bundled OS system fonts for Windows 11 Edge/Chrome. */
+
+:root {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+
+  /* Core Light Palette */
+  --bg: #F6F8F8;
+  --surface: #FFFFFF;
+  --surface-subtle: #F0F3F3;
+  --surface-muted: #E6EBEB;
+  --text: #161A1B;
+  --text-muted: #4A5456;
+  --placeholder: #596364;
+  --border: #C5CED0;
+  --border-strong: #738082;
+
+  /* Brand Primary (Deep Teal) */
+  --primary: #004549;
+  --primary-hover: #0F5E63;
+  --primary-active: #003336;
+  --on-primary: #FFFFFF;
+  --primary-tint: #E2F0F1;
+  --on-primary-tint: #00363A;
+
+  /* Semantic Status Tokens (WCAG AA >= 4.5:1 text) */
+  --status-pending: #853808;
+  --status-pending-bg: #FEF3C7;
+  --status-pending-border: #D97706;
+  --status-proceeded: #14532D;
+  --status-proceeded-bg: #DCFCE7;
+  --status-proceeded-border: #16A34A;
+  --status-cancelled: #374151;
+  --status-cancelled-bg: #F3F4F6;
+  --status-cancelled-border: #9CA3AF;
+  --status-addendum: #581C87;
+  --status-addendum-bg: #F3E8FF;
+  --status-addendum-border: #9333EA;
+  --status-warning: #7C2D12;
+  --status-warning-bg: #FFEDD5;
+  --status-warning-border: #EA580C;
+  --error: #991B1B;
+  --error-bg: #FEE2E2;
+  --error-border: #DC2626;
+
+  /* Fixed Meal Tokens */
+  --meal-chicken: #7C2D12;
+  --meal-chicken-bg: #FFEDD5;
+  --meal-chicken-border: #EA580C;
+  --meal-veg: #14532D;
+  --meal-veg-bg: #DCFCE7;
+  --meal-veg-border: #16A34A;
+  --meal-fish: #1E3A8A;
+  --meal-fish-bg: #DBEAFE;
+  --meal-fish-border: #2563EB;
+
+  /* Radii & Motion */
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --radius-chip: 6px;
+  --duration-fast: 120ms;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Scale (fixed rem, ~1.125 ratio, dense work tool) */
+.t-h1 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.375rem; /* 22px */
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.t-h2 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.t-h3 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.t-body {
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.t-label {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.t-meta {
+  font-family: var(--font-sans);
+  font-size: 0.75rem; /* 12px - tertiary metadata only */
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.t-plate-hero {
+  font-family: var(--font-mono);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-plate-table {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus-visible Ring (2px solid with 2px offset, never removed) */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Layout Shell */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 20px;
+}
+
+.topbar-inner {
+  max-width: 1326px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-control);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.brand-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.25;
+}
+
+.topbar-divider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--border);
+}
+
+.date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.session-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.8125rem;
+}
+
+.main-container {
+  flex: 1;
+  width: 100%;
+  max-width: 1326px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Panels & Cards (1px border, 12px radius, single elevation method) */
+.panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  padding: 16px;
+}
+
+.panel-subtle {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  padding: 14px;
+}
+
+.panel-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-panel);
+  padding: 14px 18px;
+}
+
+/* Buttons (14px minimum text, >=40px hit area, all interaction states) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 8px 16px;
+  border-radius: var(--radius-control);
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+.btn-primary:active:not(:disabled) {
+  background-color: var(--primary-active);
+}
+
+.btn-secondary {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-subtle);
+}
+.btn-secondary:active:not(:disabled) {
+  background-color: var(--surface-muted);
+}
+
+.btn-danger {
+  background-color: var(--surface);
+  color: var(--error);
+  border-color: var(--border);
+}
+.btn-danger:hover:not(:disabled) {
+  background-color: var(--error-bg);
+  border-color: var(--error-border);
+}
+.btn-danger:active:not(:disabled) {
+  background-color: var(--error-bg);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background-color: var(--surface-muted);
+  color: var(--text-muted);
+  border-color: var(--border);
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.btn-loading {
+  min-width: 148px;
+}
+
+/* Form Controls */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 600;
+  color: var(--text);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.4;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
+}
+
+.input-plate {
+  min-height: 50px;
+  font-family: var(--font-mono);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.input-error {
+  border-color: var(--error-border);
+  background-color: var(--error-bg);
+}
+
+/* Badges & Chips (never colour alone: text + icon) */
+.badge,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--radius-chip);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.badge-role {
+  background-color: var(--primary-tint);
+  color: var(--on-primary-tint);
+  border: 1px solid var(--border);
+}
+
+.badge-locked {
+  background-color: var(--surface-muted);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.badge-pending {
+  background-color: var(--status-pending-bg);
+  color: var(--status-pending);
+  border: 1px solid var(--status-pending-border);
+}
+
+.badge-proceeded {
+  background-color: var(--status-proceeded-bg);
+  color: var(--status-proceeded);
+  border: 1px solid var(--status-proceeded-border);
+}
+
+.badge-cancelled {
+  background-color: var(--status-cancelled-bg);
+  color: var(--status-cancelled);
+  border: 1px solid var(--status-cancelled-border);
+  text-decoration: line-through;
+}
+
+.badge-addendum {
+  background-color: var(--status-addendum-bg);
+  color: var(--status-addendum);
+  border: 1px solid var(--status-addendum-border);
+}
+
+.badge-repeat {
+  background-color: var(--primary-tint);
+  color: var(--on-primary-tint);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 6px;
+}
+
+.chip-chicken {
+  background-color: var(--meal-chicken-bg);
+  color: var(--meal-chicken);
+  border: 1px solid var(--meal-chicken-border);
+}
+
+.chip-veg {
+  background-color: var(--meal-veg-bg);
+  color: var(--meal-veg);
+  border: 1px solid var(--meal-veg-border);
+}
+
+.chip-fish {
+  background-color: var(--meal-fish-bg);
+  color: var(--meal-fish);
+  border: 1px solid var(--meal-fish-border);
+}
+
+/* Alerts (full tint, leading icon, label — NO side-stripe borders) */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.alert-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.alert-warning {
+  background-color: var(--status-warning-bg);
+  color: var(--status-warning);
+  border-color: var(--status-warning-border);
+}
+
+.alert-error {
+  background-color: var(--error-bg);
+  color: var(--error);
+  border-color: var(--error-border);
+}
+
+.alert-success {
+  background-color: var(--status-proceeded-bg);
+  color: var(--status-proceeded);
+  border-color: var(--status-proceeded-border);
+}
+
+.alert-addendum {
+  background-color: var(--status-addendum-bg);
+  color: var(--status-addendum);
+  border-color: var(--status-addendum-border);
+}
+
+.alert-info {
+  background-color: var(--surface-subtle);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* Compact CR Status Strip */
+.status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  padding: 10px 16px;
+}
+
+.status-strip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.status-strip-count {
+  font-family: var(--font-mono);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  border-radius: var(--radius-chip);
+}
+
+/* Tables (14px cells, 13px semibold headers, 1.25 row line-height, 40px row action targets) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.data-table thead th {
+  padding: 8px 10px;
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.data-table tbody td {
+  padding: 8px 10px;
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.25;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--surface-subtle);
+}
+
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px; /* 8px spacing between row actions */
+}
+
+/* Meal Picker Cards (>=44x44px hit area) */
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.meal-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 76px;
+  min-width: 44px;
+  padding: 8px 10px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  transition: background-color var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out;
+}
+
+.meal-btn[aria-checked="true"] {
+  border-width: 2px;
+  border-color: var(--primary);
+}
+
+.meal-btn[data-meal="Chicken"][aria-checked="true"] {
+  background-color: var(--meal-chicken-bg);
+  color: var(--meal-chicken);
+}
+
+.meal-btn[data-meal="Vegetable"][aria-checked="true"] {
+  background-color: var(--meal-veg-bg);
+  color: var(--meal-veg);
+}
+
+.meal-btn[data-meal="Fish"][aria-checked="true"] {
+  background-color: var(--meal-fish-bg);
+  color: var(--meal-fish);
+}
+
+.kbd-hint {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 4px;
+  line-height: 1.3;
+  background-color: var(--surface);
+}
+
+/* Numeric PIN Keypad (>=44x44px hit area) */
+.pin-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.pin-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  border: 2px solid var(--border-strong);
+  background-color: var(--surface);
+}
+
+.pin-dot.is-filled {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.pin-dot.is-error {
+  background-color: var(--error);
+  border-color: var(--error);
+}
+
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.keypad-key {
+  min-height: 52px;
+  min-width: 44px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--duration-fast) ease-out;
+}
+
+.keypad-key:hover:not(:disabled) {
+  background-color: var(--surface-subtle);
+}
+
+.keypad-key:active:not(:disabled) {
+  background-color: var(--surface-muted);
+}
+
+.keypad-key-action {
+  background-color: var(--surface-subtle);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Live Indicator States */
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-chip);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.live-pill.is-live {
+  background-color: var(--status-proceeded-bg);
+  color: var(--status-proceeded);
+  border-color: var(--status-proceeded-border);
+}
+
+.live-pill.is-reconnecting {
+  background-color: var(--status-pending-bg);
+  color: var(--status-pending);
+  border-color: var(--status-pending-border);
+}
+
+.live-pill.is-offline {
+  background-color: var(--error-bg);
+  color: var(--error);
+  border-color: var(--error-border);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: currentColor;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.live-pill.is-live .live-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Skeleton Rows (no spinners) */
+.skeleton-bar {
+  height: 14px;
+  border-radius: 4px;
+  background-color: var(--surface-muted);
+}
+
+/* Modals & Drawers */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(22, 26, 27, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 520px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-panel);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(22, 26, 27, 0.45);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.drawer-panel {
+  width: 100%;
+  max-width: 440px;
+  height: 100%;
+  background-color: var(--surface);
+  border-left: 1px solid var(--border-strong);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-control);
+  background-color: var(--status-proceeded-bg);
+  color: var(--status-proceeded);
+  border: 1px solid var(--status-proceeded-border);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Grid & Flex Helpers */
+.hidden { display: none !important; }
+.flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.flex-col { display: flex; flex-direction: column; gap: 8px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.col-5 { grid-column: span 5 / span 5; }
+.col-6 { grid-column: span 6 / span 6; }
+.col-7 { grid-column: span 7 / span 7; }
+.col-8 { grid-column: span 8 / span 8; }
+.col-4 { grid-column: span 4 / span 4; }
+
+@media (max-width: 1024px) {
+  .col-5, .col-6, .col-7, .col-8, .col-4 {
+    grid-column: span 12 / span 12;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Print Rules (A4 Portrait, B&W safe, no nav chrome, repeating headers, unsplit rows) */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  .no-print,
+  .topbar,
+  .toast,
+  .modal-backdrop,
+  .drawer-backdrop {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .panel,
+  .panel-subtle,
+  .panel-primary {
+    border: 1px solid #000000 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border-radius: 0 !important;
+    padding: 8pt !important;
+    margin-bottom: 10pt !important;
+  }
+
+  .badge,
+  .chip,
+  .badge-repeat {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+  }
+
+  .data-table thead {
+    display: table-header-group;
+  }
+
+  .data-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .data-table th,
+  .data-table td {
+    border: 1px solid #666666 !important;
+    color: #000000 !important;
+    background: #FFFFFF !important;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Persistent Top Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Lunch Request Manager</span>
+            <span class="brand-sub">Colombo Service Centre</span>
+          </div>
+
+          <span class="topbar-divider" aria-hidden="true"></span>
+
+          <div class="date-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span class="t-mono tabular-nums">2026-12-09</span>
+            <span class="t-meta">Asia/Colombo</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="session-pill">
+            <span class="t-meta">Signed in:</span>
+            <strong class="t-label">Kasun Perera</strong>
+            <span class="badge badge-role" role="status">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <span>Advisor</span>
+            </span>
+          </div>
+          <button type="button" class="btn btn-secondary">Switch user</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+
+      <!-- Prominent "Entering as" Banner + Single Stat Tile -->
+      <div class="grid-12">
+        <div class="panel-primary col-8 flex-between">
+          <div class="flex-row" style="gap: 12px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <h1 class="t-h1" style="color: var(--on-primary);">Entering as: Kasun Perera</h1>
+          </div>
+          <span class="t-body" style="color: var(--on-primary);">Not Kasun? Use Switch user above</span>
+        </div>
+
+        <div class="panel col-4 flex-between">
+          <span class="t-body" style="font-weight: 600;">Total meals requested today</span>
+          <span id="stat-total-meals" class="t-plate-hero tabular-nums" style="color: var(--primary);">3</span>
+        </div>
+      </div>
+
+      <!-- Two-Column Workspace -->
+      <div class="grid-12" style="align-items: start;">
+
+        <!-- Left Column: Fast Request Form Card -->
+        <section class="panel col-5 flex-col" style="gap: 12px;">
+          <div class="flex-between">
+            <h2 class="t-h2">New lunch request</h2>
+            <span class="t-meta">1 meal per request</span>
+          </div>
+
+          <!-- Addendum Warning Banner (aria-live polite) -->
+          <div id="addendum-banner" class="alert alert-warning hidden" role="status" aria-live="polite">
+            <div class="alert-body">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              <span>Today&#39;s list was already processed. This request will be sent as an addendum.</span>
+            </div>
+          </div>
+
+          <form id="request-form" class="flex-col" style="gap: 12px;" novalidate>
+            <!-- Vehicle Number Text Field -->
+            <div class="field-group">
+              <label for="vehicle-input" class="field-label">Vehicle number</label>
+              <input id="vehicle-input" type="text" autofocus autocomplete="off" placeholder="CAB-1234" aria-describedby="vehicle-error-box limit-error-box" class="input input-plate">
+
+              <!-- Accepted Formats Helper: Visible ONLY on Error -->
+              <div id="vehicle-error-box" class="alert alert-error hidden" role="alert" aria-live="assertive">
+                <div class="alert-body">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                  <div class="flex-col" style="gap: 2px;">
+                    <strong>Invalid vehicle number format.</strong>
+                    <span class="t-meta" style="color: var(--error);">Use a valid Sri Lankan format: X-0000, XX-0000, XXX-0000, XXXX-0000, XXXXX-0000, X00-0000 (garage), 0-0000, 00-0000, or 000-0000.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Limit Reached Error -->
+              <div id="limit-error-box" class="alert alert-error hidden" role="alert" aria-live="assertive">
+                <div class="alert-body">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                  <span id="limit-error-msg">CAB-1234 has reached the limit of 4 meals today.</span>
+                </div>
+              </div>
+
+              <!-- Inline Duplicate Vehicle Warning Panel (replaces modal!) -->
+              <div id="duplicate-inline-panel" class="alert alert-warning hidden" role="region" aria-live="polite" aria-label="Duplicate vehicle warning">
+                <div class="flex-col" style="width: 100%; gap: 8px;">
+                  <div class="alert-body">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    <strong id="dup-title">CAB-1234 already has 1 meal today</strong>
+                  </div>
+                  <div class="panel" style="padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                    <span id="dup-existing-plate" class="t-plate-table">CAB-1234</span>
+                    <span id="dup-existing-meal" class="chip chip-chicken">Chicken</span>
+                    <span id="dup-existing-status" class="badge badge-pending">Pending</span>
+                  </div>
+                  <div class="flex-row" style="justify-content: flex-end;">
+                    <button id="dup-open-btn" type="button" class="btn btn-secondary">Open existing request</button>
+                    <button id="dup-add-btn" type="button" class="btn btn-primary">Add one more meal</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Meal Picker (3 fixed meals, keys 1/2/3 when outside text field) -->
+            <div class="field-group">
+              <span class="field-label">Select meal (1 per request · keys 1, 2, 3)</span>
+              <div id="meal-picker" role="radiogroup" aria-label="Meal choice" class="meal-grid">
+                <button type="button" role="radio" aria-checked="true" data-meal="Chicken" class="meal-btn">
+                  <span class="kbd-hint" aria-hidden="true">1</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15.5 3.5a4.5 4.5 0 0 1 5 5c0 4.5-4.5 7.5-9 12L7 16c4.5-4.5 7.5-9 8.5-12.5Z"></path><path d="M7 16l-3 3"></path></svg>
+                  <span>Chicken</span>
+                </button>
+                <button type="button" role="radio" aria-checked="false" data-meal="Vegetable" class="meal-btn">
+                  <span class="kbd-hint" aria-hidden="true">2</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+                  <span>Vegetable</span>
+                </button>
+                <button type="button" role="radio" aria-checked="false" data-meal="Fish" class="meal-btn">
+                  <span class="kbd-hint" aria-hidden="true">3</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.46-3.44 6-7 6-3.56 0-7.56-2.54-8.5-6Z"></path><path d="M18 12v.5"></path></svg>
+                  <span>Fish</span>
+                </button>
+              </div>
+            </div>
+
+            <button id="submit-request-btn" type="submit" class="btn btn-primary btn-loading" style="width: 100%; min-height: 44px;">
+              Submit request
+            </button>
+          </form>
+
+          <!-- Compact State Preview Bar -->
+          <div class="flex-row" style="border-top: 1px solid var(--border); padding-top: 10px;">
+            <span class="t-meta">Preview:</span>
+            <button type="button" data-demo="toast" class="btn btn-secondary" style="padding: 4px 10px;">Toast</button>
+            <button type="button" data-demo="invalid" class="btn btn-secondary" style="padding: 4px 10px;">Invalid</button>
+            <button type="button" data-demo="duplicate" class="btn btn-secondary" style="padding: 4px 10px;">Duplicate</button>
+            <button type="button" data-demo="limit" class="btn btn-secondary" style="padding: 4px 10px;">Limit 4</button>
+            <button type="button" data-demo="addendum" class="btn btn-secondary" style="padding: 4px 10px;">Addendum</button>
+            <button type="button" data-demo="conflict" class="btn btn-secondary" style="padding: 4px 10px;">Conflict</button>
+            <button type="button" data-demo="empty" class="btn btn-secondary" style="padding: 4px 10px;">Empty</button>
+          </div>
+        </section>
+
+        <!-- Right Column: My Requests Today (with Inline Row Edit) -->
+        <section class="panel col-7 flex-col" style="gap: 12px;">
+          <div class="flex-between">
+            <div class="flex-col" style="gap: 2px;">
+              <h2 class="t-h2">My requests today</h2>
+              <span class="t-meta">Only your own requests are shown. Pending items can be edited inline or cancelled.</span>
+            </div>
+            <span id="my-count-badge" class="badge badge-locked t-mono tabular-nums">4 items</span>
+          </div>
+
+          <div id="requests-list" class="flex-col" style="gap: 8px;"></div>
+
+          <div id="empty-state" class="panel-subtle hidden flex-col" style="align-items: center; text-align: center; padding: 28px 16px;">
+            <span class="t-h3">No requests yet today. Add the first one above.</span>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Success Toast (aria-live polite) -->
+    <div id="success-toast" class="toast hidden" role="status" aria-live="polite">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+      <span id="toast-message">CAB-1234 – Chicken added</span>
+    </div>
+
+    <!-- Conflict Dialog (focus trapped, Esc closes, restores focus) -->
+    <div id="conflict-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="conflict-modal-title">
+      <div class="modal-dialog">
+        <div class="alert alert-error">
+          <div class="alert-body">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <h3 id="conflict-modal-title" class="t-h3" style="color: var(--error);">This request was changed by someone else. Here is the current version.</h3>
+          </div>
+        </div>
+        <div class="panel-subtle flex-between">
+          <span class="t-plate-table">CAB-1234</span>
+          <span class="chip chip-chicken">Chicken</span>
+          <span class="badge badge-proceeded">Proceeded</span>
+        </div>
+        <div class="flex-row" style="justify-content: flex-end;">
+          <button id="conflict-reload-btn" type="button" class="btn btn-primary">Reload current list</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const PLATE_REGEX = /^([A-Z]{1,5}|[A-Z]\d{2}|\d{1,3})-\d{4}$/;
+
+      let requests = [
+        { id: 'r1', vehicle: 'CAB-1234', meal: 'Chicken', status: 'Pending', addendum: false },
+        { id: 'r2', vehicle: 'KA-5678', meal: 'Vegetable', status: 'Proceeded', addendum: false },
+        { id: 'r3', vehicle: 'A12-1234', meal: 'Fish', status: 'Pending', addendum: true },
+        { id: 'r4', vehicle: 'GUWAN-0001', meal: 'Chicken', status: 'Cancelled', addendum: false }
+      ];
+      const snapshot = JSON.parse(JSON.stringify(requests));
+      let selectedMeal = 'Chicken';
+      let addendumMode = false;
+      let editingId = null;
+      let pendingDuplicate = null;
+      let lastFocusEl = null;
+
+      const vehicleInput = document.getElementById('vehicle-input');
+      const vehicleErrorBox = document.getElementById('vehicle-error-box');
+      const limitErrorBox = document.getElementById('limit-error-box');
+      const limitErrorMsg = document.getElementById('limit-error-msg');
+      const dupPanel = document.getElementById('duplicate-inline-panel');
+      const submitBtn = document.getElementById('submit-request-btn');
+      const addendumBanner = document.getElementById('addendum-banner');
+      const requestsList = document.getElementById('requests-list');
+      const emptyState = document.getElementById('empty-state');
+      const myCountBadge = document.getElementById('my-count-badge');
+      const statTotalMeals = document.getElementById('stat-total-meals');
+      const toast = document.getElementById('success-toast');
+      const toastMessage = document.getElementById('toast-message');
+      const conflictModal = document.getElementById('conflict-modal');
+      const conflictReloadBtn = document.getElementById('conflict-reload-btn');
+
+      function normalizePlate(raw) {
+        const clean = raw.trim().toUpperCase().replace(/[\s-]+/g, '');
+        if (clean.length > 4) {
+          return clean.slice(0, clean.length - 4) + '-' + clean.slice(clean.length - 4);
+        }
+        return clean;
+      }
+
+      function mealChip(meal) {
+        const cls = meal === 'Chicken' ? 'chip-chicken' : meal === 'Vegetable' ? 'chip-veg' : 'chip-fish';
+        const svg = meal === 'Chicken'
+          ? '<path d="M15.5 3.5a4.5 4.5 0 0 1 5 5c0 4.5-4.5 7.5-9 12L7 16c4.5-4.5 7.5-9 8.5-12.5Z"/>'
+          : meal === 'Vegetable'
+            ? '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>'
+            : '<path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.46-3.44 6-7 6-3.56 0-7.56-2.54-8.5-6Z"/>';
+        return '<span class="chip ' + cls + '"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' + svg + '</svg><span>' + meal + '</span></span>';
+      }
+
+      function statusBadge(status) {
+        if (status === 'Pending') return '<span class="badge badge-pending"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Pending</span></span>';
+        if (status === 'Proceeded') return '<span class="badge badge-proceeded"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Proceeded</span></span>';
+        return '<span class="badge badge-cancelled"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>Cancelled</span></span>';
+      }
+
+      function selectMeal(meal) {
+        selectedMeal = meal;
+        document.querySelectorAll('.meal-btn').forEach(btn => {
+          btn.setAttribute('aria-checked', btn.getAttribute('data-meal') === meal ? 'true' : 'false');
+        });
+      }
+
+      function renderRequests() {
+        const activeCount = requests.filter(r => r.status !== 'Cancelled').length;
+        statTotalMeals.textContent = String(activeCount);
+        myCountBadge.textContent = requests.length + (requests.length === 1 ? ' item' : ' items');
+
+        if (requests.length === 0) {
+          requestsList.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        requestsList.innerHTML = requests.map(item => {
+          if (editingId === item.id && item.status === 'Pending') {
+            return '<div class="panel-subtle flex-between" style="padding: 10px 12px;">' +
+              '<div class="flex-row" style="flex: 1;">' +
+                '<input type="text" id="inline-edit-plate" value="' + item.vehicle + '" aria-label="Edit vehicle number" class="input t-plate-table" style="width: 140px; min-height: 40px;">' +
+                '<select id="inline-edit-meal" aria-label="Edit meal" class="select" style="width: 140px; min-height: 40px;">' +
+                  '<option value="Chicken"' + (item.meal === 'Chicken' ? ' selected' : '') + '>Chicken</option>' +
+                  '<option value="Vegetable"' + (item.meal === 'Vegetable' ? ' selected' : '') + '>Vegetable</option>' +
+                  '<option value="Fish"' + (item.meal === 'Fish' ? ' selected' : '') + '>Fish</option>' +
+                '</select>' +
+              '</div>' +
+              '<div class="row-actions">' +
+                '<button type="button" data-save-inline="' + item.id + '" class="btn btn-primary">Save</button>' +
+                '<button type="button" data-cancel-inline="1" class="btn btn-secondary">Cancel</button>' +
+              '</div>' +
+            '</div>';
+          }
+
+          const isCancelled = item.status === 'Cancelled';
+          const addHtml = item.addendum ? '<span class="badge badge-addendum">Addendum</span>' : '';
+          const actions = item.status === 'Pending'
+            ? '<div class="row-actions">' +
+                '<button type="button" data-action="edit" data-id="' + item.id + '" class="btn btn-secondary">Edit</button>' +
+                '<button type="button" data-action="cancel" data-id="' + item.id + '" class="btn btn-danger">Cancel</button>' +
+              '</div>'
+            : '';
+
+          return '<div class="panel flex-between" style="padding: 10px 12px;">' +
+            '<div class="flex-row">' +
+              '<span class="t-plate-table" style="' + (isCancelled ? 'text-decoration: line-through; color: var(--status-cancelled);' : '') + '">' + item.vehicle + '</span>' +
+              mealChip(item.meal) +
+              statusBadge(item.status) +
+              addHtml +
+            '</div>' +
+            actions +
+          '</div>';
+        }).join('');
+      }
+
+      function clearErrors() {
+        vehicleInput.classList.remove('input-error');
+        vehicleErrorBox.classList.add('hidden');
+        limitErrorBox.classList.add('hidden');
+        dupPanel.classList.add('hidden');
+        submitBtn.disabled = false;
+      }
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 3200);
+      }
+
+      function addRequest(plate, meal) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Saving…';
+        setTimeout(() => {
+          requests.unshift({ id: 'r' + Date.now(), vehicle: plate, meal, status: 'Pending', addendum: addendumMode });
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit request';
+          vehicleInput.value = '';
+          vehicleInput.focus();
+          renderRequests();
+          showToast(plate + ' \u2013 ' + meal + ' added');
+        }, 140);
+      }
+
+      vehicleInput.addEventListener('input', () => {
+        const norm = normalizePlate(vehicleInput.value);
+        vehicleInput.value = norm;
+        clearErrors();
+        if (PLATE_REGEX.test(norm)) {
+          const count = requests.filter(r => r.vehicle === norm && r.status !== 'Cancelled').length;
+          if (count >= 4) {
+            limitErrorMsg.textContent = norm + ' has reached the limit of 4 meals today.';
+            limitErrorBox.classList.remove('hidden');
+            submitBtn.disabled = true;
+          }
+        }
+      });
+
+      document.querySelectorAll('.meal-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectMeal(btn.getAttribute('data-meal')));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+        if (e.key === 'Escape' && !conflictModal.classList.contains('hidden')) {
+          conflictModal.classList.add('hidden');
+          if (lastFocusEl) lastFocusEl.focus();
+          return;
+        }
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.key === '1') selectMeal('Chicken');
+        if (e.key === '2') selectMeal('Vegetable');
+        if (e.key === '3') selectMeal('Fish');
+      });
+
+      document.getElementById('request-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearErrors();
+        const plate = normalizePlate(vehicleInput.value);
+        vehicleInput.value = plate;
+
+        if (!PLATE_REGEX.test(plate)) {
+          vehicleInput.classList.add('input-error');
+          vehicleErrorBox.classList.remove('hidden');
+          return;
+        }
+
+        const existing = requests.filter(r => r.vehicle === plate && r.status !== 'Cancelled');
+        if (existing.length >= 4) {
+          limitErrorMsg.textContent = plate + ' has reached the limit of 4 meals today.';
+          limitErrorBox.classList.remove('hidden');
+          submitBtn.disabled = true;
+          return;
+        }
+
+        if (existing.length >= 1) {
+          pendingDuplicate = { plate, meal: selectedMeal, existing: existing[0] };
+          document.getElementById('dup-title').textContent = plate + ' already has ' + existing.length + (existing.length === 1 ? ' meal' : ' meals') + ' today';
+          document.getElementById('dup-existing-plate').textContent = existing[0].vehicle;
+          document.getElementById('dup-existing-meal').textContent = existing[0].meal;
+          document.getElementById('dup-existing-status').textContent = existing[0].status;
+          dupPanel.classList.remove('hidden');
+          return;
+        }
+
+        addRequest(plate, selectedMeal);
+      });
+
+      document.getElementById('dup-open-btn').addEventListener('click', () => {
+        dupPanel.classList.add('hidden');
+        if (pendingDuplicate && pendingDuplicate.existing.status === 'Pending') {
+          editingId = pendingDuplicate.existing.id;
+          renderRequests();
+        }
+      });
+
+      document.getElementById('dup-add-btn').addEventListener('click', () => {
+        dupPanel.classList.add('hidden');
+        if (pendingDuplicate) {
+          addRequest(pendingDuplicate.plate, pendingDuplicate.meal);
+          pendingDuplicate = null;
+        }
+      });
+
+      requestsList.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('button[data-action="edit"]');
+        if (editBtn) { editingId = editBtn.getAttribute('data-id'); renderRequests(); return; }
+        const cancelBtn = e.target.closest('button[data-action="cancel"]');
+        if (cancelBtn) {
+          const item = requests.find(r => r.id === cancelBtn.getAttribute('data-id'));
+          if (item) { item.status = 'Cancelled'; renderRequests(); }
+          return;
+        }
+        const saveBtn = e.target.closest('button[data-save-inline]');
+        if (saveBtn) {
+          const item = requests.find(r => r.id === saveBtn.getAttribute('data-save-inline'));
+          if (item) {
+            item.vehicle = normalizePlate(document.getElementById('inline-edit-plate').value);
+            item.meal = document.getElementById('inline-edit-meal').value;
+          }
+          editingId = null;
+          renderRequests();
+          return;
+        }
+        if (e.target.closest('button[data-cancel-inline]')) {
+          editingId = null;
+          renderRequests();
+        }
+      });
+
+      conflictReloadBtn.addEventListener('click', () => {
+        conflictModal.classList.add('hidden');
+        requests = JSON.parse(JSON.stringify(snapshot));
+        renderRequests();
+        if (lastFocusEl) lastFocusEl.focus();
+      });
+
+      document.querySelectorAll('[data-demo]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-demo');
+          clearErrors();
+          if (requests.length === 0) { requests = JSON.parse(JSON.stringify(snapshot)); renderRequests(); }
+          if (mode === 'toast') showToast('CAB-1234 \u2013 Chicken added');
+          else if (mode === 'invalid') { vehicleInput.value = 'INVALID9'; vehicleInput.classList.add('input-error'); vehicleErrorBox.classList.remove('hidden'); }
+          else if (mode === 'duplicate') { dupPanel.classList.remove('hidden'); }
+          else if (mode === 'limit') { vehicleInput.value = 'CAB-1234'; limitErrorBox.classList.remove('hidden'); submitBtn.disabled = true; }
+          else if (mode === 'addendum') { addendumMode = !addendumMode; addendumBanner.classList.toggle('hidden', !addendumMode); }
+          else if (mode === 'conflict') { lastFocusEl = document.activeElement; conflictModal.classList.remove('hidden'); conflictReloadBtn.focus(); }
+          else if (mode === 'empty') { requests = []; renderRequests(); }
+        });
+      });
+
+      renderRequests();
+    })();
+  </script>
+
+
+</body></html>

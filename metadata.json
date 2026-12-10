@@ -1,0 +1,6 @@
+{
+  "name": "Lunch Request Manager",
+  "description": "Internal LAN lunch order manager for vehicle service branch advisors, CR officers, and finance records.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

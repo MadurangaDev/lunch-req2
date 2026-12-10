@@ -1,0 +1,392 @@
+import { shiftServiceDate } from '../domain/clock.ts';
+import {
+  Adjustment,
+  AuditLogEntry,
+  BranchSettings,
+  LunchRequest,
+  PinLockStatus,
+  Revision,
+  User,
+} from '../domain/types.ts';
+
+export interface PersistedStore {
+  schemaVersion: number;
+  branch: BranchSettings;
+  users: User[];
+  requests: LunchRequest[];
+  revisions: Revision[];
+  adjustments: Adjustment[];
+  auditLogs: AuditLogEntry[];
+  pinLocks: Record<string, PinLockStatus>;
+}
+
+export function buildSeedStore(today: string): PersistedStore {
+  const yesterday = shiftServiceDate(today, -1);
+  const branchId = 'branch-colombo';
+
+  const branch: BranchSettings = {
+    branchId,
+    branchName: 'Colombo Service Centre',
+    maxMealsPerVehicle: 4,
+    financeReportTime: '15:30',
+  };
+
+  const users: User[] = [
+    { id: 'nimali', branchId, name: 'Nimali Fernando', role: 'CR Officer', pinRequired: true, active: true },
+    { id: 'kasun', branchId, name: 'Kasun Perera', role: 'Advisor', pinRequired: false, active: true },
+    { id: 'dilani', branchId, name: 'Dilani Jayawardena', role: 'Advisor', pinRequired: false, active: true },
+    { id: 'nuwan', branchId, name: 'Nuwan Bandara', role: 'Advisor', pinRequired: false, active: true },
+    { id: 'rohan', branchId, name: 'Rohan Silva', role: 'Finance', pinRequired: true, active: true },
+    { id: 'tharindu', branchId, name: 'Tharindu Gamage', role: 'Admin', pinRequired: true, active: true },
+  ];
+
+  const rev1Id = `rev-${today}-1`;
+  const rev2Id = `rev-${today}-2`;
+  const prevRev1Id = `rev-${yesterday}-1`;
+
+  const revisions: Revision[] = [
+    {
+      id: rev1Id,
+      branchId,
+      serviceDate: today,
+      revisionNumber: 1,
+      label: 'Rev 1',
+      addendum: false,
+      officerId: 'nimali',
+      officerName: 'Nimali Fernando',
+      createdAt: `${today}T06:12:00.000Z`,
+      timeDisplay: '11:42',
+      items: [
+        { requestId: 'q1', vehicle: 'CAB-1234', advisorId: 'kasun', advisorName: 'Kasun Perera', meal: 'Chicken', timeCreated: '10:14', proceededAt: '11:42' },
+        { requestId: 'q2', vehicle: 'CAB-1234', advisorId: 'kasun', advisorName: 'Kasun Perera', meal: 'Fish', timeCreated: '10:18', proceededAt: '11:42' },
+        { requestId: 'q3', vehicle: 'KA-5678', advisorId: 'dilani', advisorName: 'Dilani Jayawardena', meal: 'Chicken', timeCreated: '10:35', proceededAt: '11:42' },
+        { requestId: 'q4', vehicle: 'A12-1234', advisorId: 'nuwan', advisorName: 'Nuwan Bandara', meal: 'Chicken', timeCreated: '10:50', proceededAt: '11:42' },
+        { requestId: 'q5', vehicle: '56-1234', advisorId: 'dilani', advisorName: 'Dilani Jayawardena', meal: 'Vegetable', timeCreated: '11:05', proceededAt: '11:42' },
+      ],
+    },
+    {
+      id: rev2Id,
+      branchId,
+      serviceDate: today,
+      revisionNumber: 2,
+      label: 'Rev 2',
+      addendum: true,
+      officerId: 'nimali',
+      officerName: 'Nimali Fernando',
+      createdAt: `${today}T07:40:00.000Z`,
+      timeDisplay: '13:10',
+      items: [
+        { requestId: 'q6', vehicle: 'YUHA-0001', advisorId: 'nuwan', advisorName: 'Nuwan Bandara', meal: 'Chicken', timeCreated: '12:40', proceededAt: '13:10' },
+      ],
+    },
+    {
+      id: prevRev1Id,
+      branchId,
+      serviceDate: yesterday,
+      revisionNumber: 1,
+      label: 'Rev 1',
+      addendum: false,
+      officerId: 'nimali',
+      officerName: 'Nimali Fernando',
+      createdAt: `${yesterday}T06:00:00.000Z`,
+      timeDisplay: '11:30',
+      items: [
+        { requestId: 'pq1', vehicle: 'CAA-9104', advisorId: 'kasun', advisorName: 'Kasun Perera', meal: 'Chicken', timeCreated: '09:50', proceededAt: '11:30' },
+        { requestId: 'pq2', vehicle: 'WP-7732', advisorId: 'dilani', advisorName: 'Dilani Jayawardena', meal: 'Fish', timeCreated: '10:12', proceededAt: '11:30' },
+      ],
+    },
+  ];
+
+  const requests: LunchRequest[] = [
+    {
+      id: 'q1',
+      branchId,
+      serviceDate: today,
+      vehicle: 'CAB-1234',
+      advisorId: 'kasun',
+      advisorName: 'Kasun Perera',
+      meal: 'Chicken',
+      status: 'Proceeded',
+      revisionId: rev1Id,
+      revisionNumber: 1,
+      addendum: false,
+      version: 2,
+      createdAt: `${today}T04:44:00.000Z`,
+      timeCreated: '10:14',
+      proceededAt: '11:42',
+      history: [
+        { id: 'h1a', event: 'Created', detail: 'Chicken (Pending)', actorId: 'kasun', actorName: 'Kasun Perera', timestamp: `${today}T04:44:00.000Z`, timeDisplay: '10:14' },
+        { id: 'h1b', event: 'Proceeded', detail: 'Assigned to Rev 1', actorId: 'nimali', actorName: 'Nimali Fernando', timestamp: `${today}T06:12:00.000Z`, timeDisplay: '11:42' },
+      ],
+    },
+    {
+      id: 'q2',
+      branchId,
+      serviceDate: today,
+      vehicle: 'CAB-1234',
+      advisorId: 'kasun',
+      advisorName: 'Kasun Perera',
+      meal: 'Fish',
+      status: 'Proceeded',
+      revisionId: rev1Id,
+      revisionNumber: 1,
+      addendum: false,
+      version: 2,
+      createdAt: `${today}T04:48:00.000Z`,
+      timeCreated: '10:18',
+      proceededAt: '11:42',
+      history: [
+        { id: 'h2a', event: 'Created', detail: 'Fish (Pending)', actorId: 'kasun', actorName: 'Kasun Perera', timestamp: `${today}T04:48:00.000Z`, timeDisplay: '10:18' },
+        { id: 'h2b', event: 'Proceeded', detail: 'Assigned to Rev 1', actorId: 'nimali', actorName: 'Nimali Fernando', timestamp: `${today}T06:12:00.000Z`, timeDisplay: '11:42' },
+      ],
+    },
+    {
+      id: 'q3',
+      branchId,
+      serviceDate: today,
+      vehicle: 'KA-5678',
+      advisorId: 'dilani',
+      advisorName: 'Dilani Jayawardena',
+      meal: 'Vegetable',
+      status: 'Proceeded',
+      revisionId: rev1Id,
+      revisionNumber: 1,
+      addendum: false,
+      version: 3,
+      createdAt: `${today}T05:05:00.000Z`,
+      timeCreated: '10:35',
+      proceededAt: '11:42',
+      history: [
+        { id: 'h3a', event: 'Created', detail: 'Chicken (Pending)', actorId: 'dilani', actorName: 'Dilani Jayawardena', timestamp: `${today}T05:05:00.000Z`, timeDisplay: '10:35' },
+        { id: 'h3b', event: 'Proceeded', detail: 'Assigned to Rev 1', actorId: 'nimali', actorName: 'Nimali Fernando', timestamp: `${today}T06:12:00.000Z`, timeDisplay: '11:42' },
+        { id: 'h3c', event: 'Adjusted', detail: 'Chicken · Proceeded → Vegetable · Proceeded (Customer requested vegetarian meal at reception desk)', actorId: 'nimali', actorName: 'Nimali Fernando', timestamp: `${today}T06:35:00.000Z`, timeDisplay: '12:05' },
+      ],
+    },
+    {
+      id: 'q4',
+      branchId,
+      serviceDate: today,
+      vehicle: 'A12-1234',
+      advisorId: 'nuwan',
+      advisorName: 'Nuwan Bandara',
+      meal: 'Chicken',
+      status: 'Proceeded',
+      revisionId: rev1Id,
+      revisionNumber: 1,
+      addendum: false,
+      version: 2,
+      createdAt: `${today}T05:20:00.000Z`,
+      timeCreated: '10:50',
+      proceededAt: '11:42',
+      history: [
+        { id: 'h4a', event: 'Created', detail: 'Chicken (Pending)', actorId: 'nuwan', actorName: 'Nuwan Bandara', timestamp: `${today}T05:20:00.000Z`, timeDisplay: '10:50' },
+        { id: 'h4b', event: 'Proceeded', detail: 'Assigned to Rev 1', actorId: 'nimali', actorName: 'Nimali Fernando', timestamp: `${today}T06:12:00.000Z`, timeDisplay: '11:42' },
+      ],
+    },
+    {
+      id: 'q5',
+      branchId,
+      serviceDate: today,
+      vehicle: '56-1234',
+      advisorId: 'dilani',
+      advisorName: 'Dilani Jayawardena',
+      meal: 'Vegetable',
+      status: 'Proceeded',
+      revisionId: rev1Id,
+      revisionNumber: 1,
+      addendum: false,
+      version: 2,
+      createdAt: `${today}T05:35:00.000Z`,
+      timeCreated: '11:05',
+      proceededAt: '11:42',
+      history: [
+        { id: 'h5a', event: 'Created', detail: 'Vegetable (Pending)', actorId: 'dilani', actorName: 'Dilani Jayawardena', timestamp: `${today}T05:35:00.000Z`, timeDisplay: '11:05' },
+        { id: 'h5b', event: 'Proceeded', detail: 'Assigned to Rev 1', actorId: 'nimali', actorName: 'Nimali Fernando', timestamp: `${today}T06:12:00.000Z`, timeDisplay: '11:42' },
+      ],
+    },
+    {
+      id: 'q6',
+      branchId,
+      serviceDate: today,
+      vehicle: 'YUHA-0001',
+      advisorId: 'nuwan',
+      advisorName: 'Nuwan Bandara',
+      meal: 'Chicken',
+      status: 'Proceeded',
+      revisionId: rev2Id,
+      revisionNumber: 2,
+      addendum: true,
+      version: 2,
+      createdAt: `${today}T07:10:00.000Z`,
+      timeCreated: '12:40',
+      proceededAt: '13:10',
+      history: [
+        { id: 'h6a', event: 'Created (Addendum)', detail: 'Chicken (Pending)', actorId: 'nuwan', actorName: 'Nuwan Bandara', timestamp: `${today}T07:10:00.000Z`, timeDisplay: '12:40' },
+        { id: 'h6b', event: 'Proceeded', detail: 'Assigned to Rev 2', actorId: 'nimali', actorName: 'Nimali Fernando', timestamp: `${today}T07:40:00.000Z`, timeDisplay: '13:10' },
+      ],
+    },
+    {
+      id: 'q7',
+      branchId,
+      serviceDate: today,
+      vehicle: 'GUWAN-0001',
+      advisorId: 'kasun',
+      advisorName: 'Kasun Perera',
+      meal: 'Fish',
+      status: 'Pending',
+      revisionId: null,
+      revisionNumber: null,
+      addendum: true,
+      version: 1,
+      createdAt: `${today}T07:52:00.000Z`,
+      timeCreated: '13:22',
+      proceededAt: null,
+      history: [
+        { id: 'h7a', event: 'Created (Addendum)', detail: 'Fish (Pending)', actorId: 'kasun', actorName: 'Kasun Perera', timestamp: `${today}T07:52:00.000Z`, timeDisplay: '13:22' },
+      ],
+    },
+    {
+      id: 'q8',
+      branchId,
+      serviceDate: today,
+      vehicle: 'G-0001',
+      advisorId: 'dilani',
+      advisorName: 'Dilani Jayawardena',
+      meal: 'Chicken',
+      status: 'Pending',
+      revisionId: null,
+      revisionNumber: null,
+      addendum: true,
+      version: 1,
+      createdAt: `${today}T07:54:00.000Z`,
+      timeCreated: '13:24',
+      proceededAt: null,
+      history: [
+        { id: 'h8a', event: 'Created (Addendum)', detail: 'Chicken (Pending)', actorId: 'dilani', actorName: 'Dilani Jayawardena', timestamp: `${today}T07:54:00.000Z`, timeDisplay: '13:24' },
+      ],
+    },
+    {
+      id: 'q9',
+      branchId,
+      serviceDate: today,
+      vehicle: 'WP-0001',
+      advisorId: 'nuwan',
+      advisorName: 'Nuwan Bandara',
+      meal: 'Vegetable',
+      status: 'Pending',
+      revisionId: null,
+      revisionNumber: null,
+      addendum: true,
+      version: 1,
+      createdAt: `${today}T07:55:00.000Z`,
+      timeCreated: '13:25',
+      proceededAt: null,
+      history: [
+        { id: 'h9a', event: 'Created (Addendum)', detail: 'Vegetable (Pending)', actorId: 'nuwan', actorName: 'Nuwan Bandara', timestamp: `${today}T07:55:00.000Z`, timeDisplay: '13:25' },
+      ],
+    },
+    // Yesterday historical records
+    {
+      id: 'pq1',
+      branchId,
+      serviceDate: yesterday,
+      vehicle: 'CAA-9104',
+      advisorId: 'kasun',
+      advisorName: 'Kasun Perera',
+      meal: 'Chicken',
+      status: 'Proceeded',
+      revisionId: prevRev1Id,
+      revisionNumber: 1,
+      addendum: false,
+      version: 2,
+      createdAt: `${yesterday}T04:20:00.000Z`,
+      timeCreated: '09:50',
+      proceededAt: '11:30',
+      history: [
+        { id: 'ph1a', event: 'Created', detail: 'Chicken (Pending)', actorId: 'kasun', actorName: 'Kasun Perera', timestamp: `${yesterday}T04:20:00.000Z`, timeDisplay: '09:50' },
+        { id: 'ph1b', event: 'Proceeded', detail: 'Assigned to Rev 1', actorId: 'nimali', actorName: 'Nimali Fernando', timestamp: `${yesterday}T06:00:00.000Z`, timeDisplay: '11:30' },
+      ],
+    },
+    {
+      id: 'pq2',
+      branchId,
+      serviceDate: yesterday,
+      vehicle: 'WP-7732',
+      advisorId: 'dilani',
+      advisorName: 'Dilani Jayawardena',
+      meal: 'Fish',
+      status: 'Proceeded',
+      revisionId: prevRev1Id,
+      revisionNumber: 1,
+      addendum: false,
+      version: 2,
+      createdAt: `${yesterday}T04:42:00.000Z`,
+      timeCreated: '10:12',
+      proceededAt: '11:30',
+      history: [
+        { id: 'ph2a', event: 'Created', detail: 'Fish (Pending)', actorId: 'dilani', actorName: 'Dilani Jayawardena', timestamp: `${yesterday}T04:42:00.000Z`, timeDisplay: '10:12' },
+        { id: 'ph2b', event: 'Proceeded', detail: 'Assigned to Rev 1', actorId: 'nimali', actorName: 'Nimali Fernando', timestamp: `${yesterday}T06:00:00.000Z`, timeDisplay: '11:30' },
+      ],
+    },
+  ];
+
+  const adjustments: Adjustment[] = [
+    {
+      id: 'adj-1',
+      branchId,
+      serviceDate: today,
+      requestId: 'q3',
+      vehicle: 'KA-5678',
+      oldMeal: 'Chicken',
+      oldStatus: 'Proceeded',
+      newMeal: 'Vegetable',
+      newStatus: 'Proceeded',
+      reason: 'Customer requested vegetarian meal at reception desk',
+      officerId: 'nimali',
+      officerName: 'Nimali Fernando',
+      createdAt: `${today}T06:35:00.000Z`,
+      timeDisplay: '12:05',
+    },
+  ];
+
+  const auditLogs: AuditLogEntry[] = [
+    {
+      id: 'aud-1',
+      branchId,
+      actorName: 'Tharindu Gamage',
+      action: 'Reset PIN',
+      oldValue: '•••• (Locked)',
+      newValue: '•••• (Active)',
+      timeDisplay: `${today} 08:45`,
+    },
+    {
+      id: 'aud-2',
+      branchId,
+      actorName: 'Tharindu Gamage',
+      action: 'Change role',
+      oldValue: 'Nimali Fernando: Advisor',
+      newValue: 'Nimali Fernando: CR Officer',
+      timeDisplay: `${yesterday} 17:12`,
+    },
+    {
+      id: 'aud-3',
+      branchId,
+      actorName: 'Tharindu Gamage',
+      action: 'Update setting',
+      oldValue: 'Cutoff: 15:00',
+      newValue: 'Cutoff: 15:30',
+      timeDisplay: `${shiftServiceDate(today, -4)} 09:20`,
+    },
+  ];
+
+  return {
+    schemaVersion: 1,
+    branch,
+    users,
+    requests,
+    revisions,
+    adjustments,
+    auditLogs,
+    pinLocks: {},
+  };
+}

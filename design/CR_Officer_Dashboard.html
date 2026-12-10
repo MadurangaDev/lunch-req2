@@ -1,0 +1,1783 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CR Officer Dashboard — Lunch Request Manager</title>
+  <style data-stitch-original-href="35965befd909750b===../../assets/app.css">/* Lunch Request Manager — Offline Compiled Design System Stylesheet */
+/* Zero external requests. Uses bundled OS system fonts for Windows 11 Edge/Chrome. */
+
+:root {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+
+  /* Core Light Palette */
+  --bg: #F6F8F8;
+  --surface: #FFFFFF;
+  --surface-subtle: #F0F3F3;
+  --surface-muted: #E6EBEB;
+  --text: #161A1B;
+  --text-muted: #4A5456;
+  --placeholder: #596364;
+  --border: #C5CED0;
+  --border-strong: #738082;
+
+  /* Brand Primary (Deep Teal) */
+  --primary: #004549;
+  --primary-hover: #0F5E63;
+  --primary-active: #003336;
+  --on-primary: #FFFFFF;
+  --primary-tint: #E2F0F1;
+  --on-primary-tint: #00363A;
+
+  /* Semantic Status Tokens (WCAG AA >= 4.5:1 text) */
+  --status-pending: #853808;
+  --status-pending-bg: #FEF3C7;
+  --status-pending-border: #D97706;
+  --status-proceeded: #14532D;
+  --status-proceeded-bg: #DCFCE7;
+  --status-proceeded-border: #16A34A;
+  --status-cancelled: #374151;
+  --status-cancelled-bg: #F3F4F6;
+  --status-cancelled-border: #9CA3AF;
+  --status-addendum: #581C87;
+  --status-addendum-bg: #F3E8FF;
+  --status-addendum-border: #9333EA;
+  --status-warning: #7C2D12;
+  --status-warning-bg: #FFEDD5;
+  --status-warning-border: #EA580C;
+  --error: #991B1B;
+  --error-bg: #FEE2E2;
+  --error-border: #DC2626;
+
+  /* Fixed Meal Tokens */
+  --meal-chicken: #7C2D12;
+  --meal-chicken-bg: #FFEDD5;
+  --meal-chicken-border: #EA580C;
+  --meal-veg: #14532D;
+  --meal-veg-bg: #DCFCE7;
+  --meal-veg-border: #16A34A;
+  --meal-fish: #1E3A8A;
+  --meal-fish-bg: #DBEAFE;
+  --meal-fish-border: #2563EB;
+
+  /* Radii & Motion */
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --radius-chip: 6px;
+  --duration-fast: 120ms;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Scale (fixed rem, ~1.125 ratio, dense work tool) */
+.t-h1 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.375rem; /* 22px */
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.t-h2 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.t-h3 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.t-body {
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.t-label {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.t-meta {
+  font-family: var(--font-sans);
+  font-size: 0.75rem; /* 12px - tertiary metadata only */
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.t-plate-hero {
+  font-family: var(--font-mono);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-plate-table {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus-visible Ring (2px solid with 2px offset, never removed) */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Layout Shell */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 20px;
+}
+
+.topbar-inner {
+  max-width: 1326px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-control);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.brand-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.25;
+}
+
+.topbar-divider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--border);
+}
+
+.date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.session-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.8125rem;
+}
+
+.main-container {
+  flex: 1;
+  width: 100%;
+  max-width: 1326px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Panels & Cards (1px border, 12px radius, single elevation method) */
+.panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  padding: 16px;
+}
+
+.panel-subtle {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  padding: 14px;
+}
+
+.panel-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-panel);
+  padding: 14px 18px;
+}
+
+/* Buttons (14px minimum text, >=40px hit area, all interaction states) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 8px 16px;
+  border-radius: var(--radius-control);
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+.btn-primary:active:not(:disabled) {
+  background-color: var(--primary-active);
+}
+
+.btn-secondary {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-subtle);
+}
+.btn-secondary:active:not(:disabled) {
+  background-color: var(--surface-muted);
+}
+
+.btn-danger {
+  background-color: var(--surface);
+  color: var(--error);
+  border-color: var(--border);
+}
+.btn-danger:hover:not(:disabled) {
+  background-color: var(--error-bg);
+  border-color: var(--error-border);
+}
+.btn-danger:active:not(:disabled) {
+  background-color: var(--error-bg);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background-color: var(--surface-muted);
+  color: var(--text-muted);
+  border-color: var(--border);
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.btn-loading {
+  min-width: 148px;
+}
+
+/* Form Controls */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 600;
+  color: var(--text);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.4;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
+}
+
+.input-plate {
+  min-height: 50px;
+  font-family: var(--font-mono);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.input-error {
+  border-color: var(--error-border);
+  background-color: var(--error-bg);
+}
+
+/* Badges & Chips (never colour alone: text + icon) */
+.badge,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--radius-chip);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.badge-role {
+  background-color: var(--primary-tint);
+  color: var(--on-primary-tint);
+  border: 1px solid var(--border);
+}
+
+.badge-locked {
+  background-color: var(--surface-muted);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.badge-pending {
+  background-color: var(--status-pending-bg);
+  color: var(--status-pending);
+  border: 1px solid var(--status-pending-border);
+}
+
+.badge-proceeded {
+  background-color: var(--status-proceeded-bg);
+  color: var(--status-proceeded);
+  border: 1px solid var(--status-proceeded-border);
+}
+
+.badge-cancelled {
+  background-color: var(--status-cancelled-bg);
+  color: var(--status-cancelled);
+  border: 1px solid var(--status-cancelled-border);
+  text-decoration: line-through;
+}
+
+.badge-addendum {
+  background-color: var(--status-addendum-bg);
+  color: var(--status-addendum);
+  border: 1px solid var(--status-addendum-border);
+}
+
+.badge-repeat {
+  background-color: var(--primary-tint);
+  color: var(--on-primary-tint);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 6px;
+}
+
+.chip-chicken {
+  background-color: var(--meal-chicken-bg);
+  color: var(--meal-chicken);
+  border: 1px solid var(--meal-chicken-border);
+}
+
+.chip-veg {
+  background-color: var(--meal-veg-bg);
+  color: var(--meal-veg);
+  border: 1px solid var(--meal-veg-border);
+}
+
+.chip-fish {
+  background-color: var(--meal-fish-bg);
+  color: var(--meal-fish);
+  border: 1px solid var(--meal-fish-border);
+}
+
+/* Alerts (full tint, leading icon, label — NO side-stripe borders) */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.alert-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.alert-warning {
+  background-color: var(--status-warning-bg);
+  color: var(--status-warning);
+  border-color: var(--status-warning-border);
+}
+
+.alert-error {
+  background-color: var(--error-bg);
+  color: var(--error);
+  border-color: var(--error-border);
+}
+
+.alert-success {
+  background-color: var(--status-proceeded-bg);
+  color: var(--status-proceeded);
+  border-color: var(--status-proceeded-border);
+}
+
+.alert-addendum {
+  background-color: var(--status-addendum-bg);
+  color: var(--status-addendum);
+  border-color: var(--status-addendum-border);
+}
+
+.alert-info {
+  background-color: var(--surface-subtle);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* Compact CR Status Strip */
+.status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  padding: 10px 16px;
+}
+
+.status-strip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.status-strip-count {
+  font-family: var(--font-mono);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  border-radius: var(--radius-chip);
+}
+
+/* Tables (14px cells, 13px semibold headers, 1.25 row line-height, 40px row action targets) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.data-table thead th {
+  padding: 8px 10px;
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.data-table tbody td {
+  padding: 8px 10px;
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.25;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--surface-subtle);
+}
+
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px; /* 8px spacing between row actions */
+}
+
+/* Meal Picker Cards (>=44x44px hit area) */
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.meal-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 76px;
+  min-width: 44px;
+  padding: 8px 10px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  transition: background-color var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out;
+}
+
+.meal-btn[aria-checked="true"] {
+  border-width: 2px;
+  border-color: var(--primary);
+}
+
+.meal-btn[data-meal="Chicken"][aria-checked="true"] {
+  background-color: var(--meal-chicken-bg);
+  color: var(--meal-chicken);
+}
+
+.meal-btn[data-meal="Vegetable"][aria-checked="true"] {
+  background-color: var(--meal-veg-bg);
+  color: var(--meal-veg);
+}
+
+.meal-btn[data-meal="Fish"][aria-checked="true"] {
+  background-color: var(--meal-fish-bg);
+  color: var(--meal-fish);
+}
+
+.kbd-hint {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 4px;
+  line-height: 1.3;
+  background-color: var(--surface);
+}
+
+/* Numeric PIN Keypad (>=44x44px hit area) */
+.pin-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.pin-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  border: 2px solid var(--border-strong);
+  background-color: var(--surface);
+}
+
+.pin-dot.is-filled {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.pin-dot.is-error {
+  background-color: var(--error);
+  border-color: var(--error);
+}
+
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.keypad-key {
+  min-height: 52px;
+  min-width: 44px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--duration-fast) ease-out;
+}
+
+.keypad-key:hover:not(:disabled) {
+  background-color: var(--surface-subtle);
+}
+
+.keypad-key:active:not(:disabled) {
+  background-color: var(--surface-muted);
+}
+
+.keypad-key-action {
+  background-color: var(--surface-subtle);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Live Indicator States */
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-chip);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.live-pill.is-live {
+  background-color: var(--status-proceeded-bg);
+  color: var(--status-proceeded);
+  border-color: var(--status-proceeded-border);
+}
+
+.live-pill.is-reconnecting {
+  background-color: var(--status-pending-bg);
+  color: var(--status-pending);
+  border-color: var(--status-pending-border);
+}
+
+.live-pill.is-offline {
+  background-color: var(--error-bg);
+  color: var(--error);
+  border-color: var(--error-border);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: currentColor;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.live-pill.is-live .live-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Skeleton Rows (no spinners) */
+.skeleton-bar {
+  height: 14px;
+  border-radius: 4px;
+  background-color: var(--surface-muted);
+}
+
+/* Modals & Drawers */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(22, 26, 27, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 520px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-panel);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(22, 26, 27, 0.45);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.drawer-panel {
+  width: 100%;
+  max-width: 440px;
+  height: 100%;
+  background-color: var(--surface);
+  border-left: 1px solid var(--border-strong);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-control);
+  background-color: var(--status-proceeded-bg);
+  color: var(--status-proceeded);
+  border: 1px solid var(--status-proceeded-border);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Grid & Flex Helpers */
+.hidden { display: none !important; }
+.flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.flex-col { display: flex; flex-direction: column; gap: 8px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.col-5 { grid-column: span 5 / span 5; }
+.col-6 { grid-column: span 6 / span 6; }
+.col-7 { grid-column: span 7 / span 7; }
+.col-8 { grid-column: span 8 / span 8; }
+.col-4 { grid-column: span 4 / span 4; }
+
+@media (max-width: 1024px) {
+  .col-5, .col-6, .col-7, .col-8, .col-4 {
+    grid-column: span 12 / span 12;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Print Rules (A4 Portrait, B&W safe, no nav chrome, repeating headers, unsplit rows) */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  .no-print,
+  .topbar,
+  .toast,
+  .modal-backdrop,
+  .drawer-backdrop {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .panel,
+  .panel-subtle,
+  .panel-primary {
+    border: 1px solid #000000 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border-radius: 0 !important;
+    padding: 8pt !important;
+    margin-bottom: 10pt !important;
+  }
+
+  .badge,
+  .chip,
+  .badge-repeat {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+  }
+
+  .data-table thead {
+    display: table-header-group;
+  }
+
+  .data-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .data-table th,
+  .data-table td {
+    border: 1px solid #666666 !important;
+    color: #000000 !important;
+    background: #FFFFFF !important;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Persistent Top Bar -->
+    <header class="topbar no-print">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+              <path d="M7 2v20"></path>
+              <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Lunch Request Manager</span>
+            <span class="brand-sub">Colombo Service Centre</span>
+          </div>
+
+          <span class="topbar-divider" aria-hidden="true"></span>
+
+          <div class="date-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span class="t-mono">2026-12-09</span>
+            <span class="t-meta" style="color: var(--text-muted);">Asia/Colombo</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Sound Toggle (shows "Click anywhere once to enable sound" until first interaction) -->
+          <button id="sound-toggle-btn" type="button" class="btn btn-secondary" aria-pressed="false" title="Toggle new-request sound alerts">
+            <svg id="sound-icon-on" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="sound-icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <span id="sound-toggle-label">Click anywhere once to enable sound</span>
+          </button>
+
+          <div class="session-pill">
+            <span class="t-meta" style="color: var(--text-muted);">Signed in:</span>
+            <span class="t-label">Nimali Fernando</span>
+            <span class="badge badge-role" role="status">CR Officer</span>
+          </div>
+
+          <button type="button" class="btn btn-secondary">Switch user</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container no-print">
+
+      <!-- Toolbar Row: Title + Date Selector + Live Indicator + Mark All As Proceeded -->
+      <div class="flex-between">
+        <div class="flex-row" style="gap: 12px;">
+          <h1 class="t-h1">CR Operations Hub</h1>
+
+          <!-- Date Selector with Prev / Next Day Arrows -->
+          <div class="flex-row" style="gap: 0; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface); overflow: hidden;">
+            <button id="prev-day-btn" type="button" aria-label="Previous day" class="btn btn-secondary" style="border: 0; border-right: 1px solid var(--border); border-radius: 0; padding: 0 10px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <span id="selected-date-label" class="t-mono t-body" style="padding: 0 12px; font-weight: 600;">2026-12-09 (Today)</span>
+            <button id="next-day-btn" type="button" aria-label="Next day" class="btn btn-secondary" style="border: 0; border-left: 1px solid var(--border); border-radius: 0; padding: 0 10px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+
+          <!-- Live Indicator (cycles Live / Reconnecting / Offline on click for preview) -->
+          <button id="live-status-btn" type="button" class="live-pill is-live" aria-label="Connection status: Live. Click to preview connection states">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="live-status-text">Live · Auto-sync &lt;5s</span>
+          </button>
+        </div>
+
+        <div class="flex-row">
+          <button id="preview-skeleton-btn" type="button" class="btn btn-secondary">Preview loading</button>
+
+          <button id="sim-incoming-btn" type="button" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span>Simulate new request</span>
+          </button>
+
+          <button id="mark-proceeded-btn" type="button" class="btn btn-primary">
+            <span>Mark all as proceeded</span>
+            <span id="pending-btn-badge" class="badge badge-pending tabular-nums">3</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Offline Banner (shown when connection is Offline) -->
+      <div id="offline-banner" role="alert" aria-live="assertive" class="alert alert-error hidden">
+        <div class="alert-body">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0; margin-top:2px;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span><strong>Offline:</strong> Live updates paused. Data may be out of date.</span>
+        </div>
+        <button id="retry-sync-btn" type="button" class="btn btn-secondary" style="min-height: 36px; padding: 4px 12px;">Reconnect</button>
+      </div>
+
+      <!-- New-Request Notification Banner (grouped within 10s) -->
+      <div id="new-request-banner" role="status" aria-live="polite" class="alert alert-addendum">
+        <div class="alert-body" style="align-items: center; flex-wrap: wrap;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span id="new-request-text" style="font-weight: 600;">3 new requests arrived in the last 10s</span>
+          <span id="new-request-addendum-pill" class="badge badge-addendum" style="background: var(--surface);">Includes 1 Addendum</span>
+        </div>
+        <button id="dismiss-notif-btn" type="button" class="btn btn-secondary" style="min-height: 36px; padding: 4px 12px;">Acknowledge</button>
+      </div>
+
+      <!-- Info Banner when Nothing Pending -->
+      <div id="nothing-pending-banner" role="status" aria-live="polite" class="alert alert-info hidden">
+        <span style="font-weight: 600;">Nothing pending – no revision created.</span>
+        <button id="close-nothing-btn" type="button" class="btn btn-secondary" style="min-height: 36px; padding: 4px 12px;">Dismiss</button>
+      </div>
+
+      <!-- Single Compact Status Strip (replaces 5 separate stat cards) -->
+      <section aria-label="Daily meal and status summary" class="status-strip">
+        <div class="status-strip-item">
+          <span class="chip chip-chicken">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9 12h6"></path></svg>
+            Chicken
+          </span>
+          <span id="stat-chicken" class="status-strip-count chip-chicken">4</span>
+        </div>
+
+        <div class="status-strip-item">
+          <span class="chip chip-veg">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path></svg>
+            Vegetable
+          </span>
+          <span id="stat-veg" class="status-strip-count chip-veg">3</span>
+        </div>
+
+        <div class="status-strip-item">
+          <span class="chip chip-fish">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"></path><path d="M18 12v.5"></path><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"></path><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"></path></svg>
+            Fish
+          </span>
+          <span id="stat-fish" class="status-strip-count chip-fish">2</span>
+        </div>
+
+        <span class="topbar-divider" aria-hidden="true"></span>
+
+        <div class="status-strip-item">
+          <span class="badge badge-pending">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            Pending
+          </span>
+          <span id="stat-pending" class="status-strip-count badge-pending">3</span>
+        </div>
+
+        <div class="status-strip-item">
+          <span class="badge badge-proceeded">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Proceeded
+          </span>
+          <span id="stat-proceeded" class="status-strip-count badge-proceeded">6</span>
+        </div>
+      </section>
+
+      <!-- Meals by Advisor Matrix + Revision Tabs -->
+      <div class="grid-12" style="align-items: start;">
+        <!-- Compact Meals by Advisor Matrix -->
+        <section class="panel col-5 flex-col" style="gap: 10px;">
+          <div class="flex-between">
+            <h2 class="t-h2">Meals by advisor</h2>
+            <span class="t-meta" style="color: var(--text-muted);">Excludes cancelled</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Advisor</th>
+                  <th scope="col" style="text-align: right; color: var(--meal-chicken);">Chicken</th>
+                  <th scope="col" style="text-align: right; color: var(--meal-veg);">Veg</th>
+                  <th scope="col" style="text-align: right; color: var(--meal-fish);">Fish</th>
+                  <th scope="col" style="text-align: right; color: var(--text);">Total</th>
+                </tr>
+              </thead>
+              <tbody id="advisor-matrix-body"></tbody>
+              <tfoot id="advisor-matrix-foot" style="background: var(--surface-subtle); font-weight: 700;"></tfoot>
+            </table>
+          </div>
+        </section>
+
+        <!-- Revision Batches Summary -->
+        <section class="panel col-7 flex-col" style="gap: 10px;">
+          <div class="flex-between">
+            <h2 class="t-h2">Numbered revisions</h2>
+            <span class="t-meta" style="color: var(--text-muted);">Original batch contents are immutable</span>
+          </div>
+          <div id="revision-tabs" class="flex-row" role="tablist" aria-label="Revision filter"></div>
+          <div id="revision-subtotal-bar" class="panel-subtle flex-between" style="padding: 10px 12px;">
+            <span id="revision-subtitle" class="t-label">Showing all active requests today</span>
+            <span id="revision-subtotal-text" class="t-mono t-label tabular-nums" style="color: var(--text-muted);">Chicken: 4 · Veg: 3 · Fish: 2</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Main Requests Table with Filters -->
+      <section class="panel flex-col" style="gap: 12px;">
+        <div class="flex-between">
+          <h2 class="t-h2">All lunch requests</h2>
+
+          <div class="flex-row">
+            <input id="filter-vehicle" type="text" placeholder="Search vehicle (e.g. CAB)" aria-label="Filter by vehicle number" class="input t-mono" style="width: 210px; min-height: 40px; text-transform: uppercase;">
+            <select id="filter-advisor" aria-label="Filter by advisor" class="select" style="width: 170px; min-height: 40px;">
+              <option value>All advisors</option>
+              <option value="Kasun Perera">Kasun Perera</option>
+              <option value="Dilani Jayawardena">Dilani Jayawardena</option>
+              <option value="Nuwan Bandara">Nuwan Bandara</option>
+            </select>
+            <select id="filter-meal" aria-label="Filter by meal" class="select" style="width: 135px; min-height: 40px;">
+              <option value>All meals</option>
+              <option value="Chicken">Chicken</option>
+              <option value="Vegetable">Vegetable</option>
+              <option value="Fish">Fish</option>
+            </select>
+            <select id="filter-status" aria-label="Filter by status" class="select" style="width: 140px; min-height: 40px;">
+              <option value>All statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Proceeded">Proceeded</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Vehicle number</th>
+                <th scope="col">Advisor</th>
+                <th scope="col">Meal</th>
+                <th scope="col">Status</th>
+                <th scope="col">Revision</th>
+                <th scope="col">Addendum</th>
+                <th scope="col">Time created</th>
+                <th scope="col" style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="requests-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Separate Adjustments Section -->
+      <section class="panel flex-col" style="gap: 10px;">
+        <div class="flex-between">
+          <h2 class="t-h2">Adjustments to proceeded requests</h2>
+          <span class="t-meta" style="color: var(--text-muted);">Logged with reason and officer timestamp</span>
+        </div>
+        <div id="adjustments-list" class="flex-col"></div>
+      </section>
+
+    </main>
+
+    <!-- Print-Only B&W A4 Summary -->
+    <section class="print-only">
+      <h2 class="t-h1">Colombo Service Centre — CR Daily Operations Record</h2>
+      <p class="t-body">Date: 2026-12-09 (Asia/Colombo) · Prepared by Nimali Fernando</p>
+      <table class="data-table" style="margin-top: 10pt;">
+        <thead>
+          <tr>
+            <th scope="col">Vehicle</th>
+            <th scope="col">Advisor</th>
+            <th scope="col">Meal</th>
+            <th scope="col">Status</th>
+            <th scope="col">Revision</th>
+            <th scope="col">Time</th>
+          </tr>
+        </thead>
+        <tbody id="print-table-body"></tbody>
+      </table>
+      <p class="t-meta" style="margin-top: 12pt;">Generated on 2026-12-09 15:32 (Asia/Colombo)</p>
+    </section>
+
+    <!-- Confirm "Mark all as proceeded" Modal -->
+    <div id="confirm-proceed-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="proceed-modal-title">
+      <div class="modal-dialog">
+        <h3 id="proceed-modal-title" class="t-h2">Mark 3 pending requests as Revision 2?</h3>
+        <p class="t-body" style="margin: 0; color: var(--text-muted);">
+          This locks the pending requests into an immutable numbered batch for the kitchen.
+        </p>
+        <div id="proceed-split-box" class="panel-subtle t-mono t-body tabular-nums" style="font-weight: 600;"></div>
+        <div class="flex-row" style="justify-content: flex-end; margin-top: 4px;">
+          <button id="proceed-cancel-btn" type="button" class="btn btn-secondary">Cancel</button>
+          <button id="proceed-confirm-btn" type="button" class="btn btn-primary">Confirm &amp; proceed</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Adjust Proceeded Request Modal -->
+    <div id="adjust-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adjust-modal-title">
+      <div class="modal-dialog">
+        <h3 id="adjust-modal-title" class="t-h2">Adjust proceeded request</h3>
+
+        <div class="grid-2" style="gap: 12px;">
+          <div class="panel-subtle flex-col" style="gap: 4px;">
+            <span class="t-label" style="color: var(--text-muted);">Current (Old)</span>
+            <span id="adjust-old-plate" class="t-plate-table">CAB-1234</span>
+            <span id="adjust-old-meal" class="t-body">Meal: Chicken</span>
+            <span class="t-body" style="color: var(--status-proceeded);">Status: Proceeded</span>
+          </div>
+
+          <div class="panel-subtle flex-col" style="gap: 6px; border-color: var(--primary);">
+            <span class="t-label" style="color: var(--primary);">Updated (New)</span>
+            <span id="adjust-new-plate" class="t-plate-table">CAB-1234</span>
+            <select id="adjust-new-meal" aria-label="New meal" class="select" style="min-height: 40px;">
+              <option value="Chicken">Chicken</option>
+              <option value="Vegetable">Vegetable</option>
+              <option value="Fish">Fish</option>
+            </select>
+            <select id="adjust-new-status" aria-label="New status" class="select" style="min-height: 40px;">
+              <option value="Proceeded">Keep Proceeded</option>
+              <option value="Cancelled">Cancel Request</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="flex-between">
+            <label for="adjust-reason-input" class="field-label">Reason (required)</label>
+            <span id="adjust-char-counter" class="t-mono t-meta tabular-nums" style="color: var(--text-muted);">0 / 5 min</span>
+          </div>
+          <textarea id="adjust-reason-input" rows="3" placeholder="e.g. Customer switched from Chicken to Fish before pickup" class="textarea"></textarea>
+          <span id="adjust-reason-error" role="alert" aria-live="assertive" class="t-label hidden" style="color: var(--error);">Please enter at least 5 characters explaining this adjustment.</span>
+        </div>
+
+        <div class="flex-row" style="justify-content: flex-end;">
+          <button id="adjust-cancel-btn" type="button" class="btn btn-secondary">Cancel</button>
+          <button id="adjust-save-btn" type="button" class="btn btn-primary">Save adjustment</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audit History Drawer -->
+    <div id="audit-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="audit-drawer-title">
+      <div class="drawer-panel">
+        <div class="flex-between" style="border-bottom: 1px solid var(--border); padding-bottom: 10px;">
+          <div class="flex-col" style="gap: 2px;">
+            <h3 id="audit-drawer-title" class="t-h2">Request audit history</h3>
+            <span id="audit-drawer-plate" class="t-plate-table" style="color: var(--primary);">CAB-1234</span>
+          </div>
+          <button id="audit-close-btn" type="button" class="btn btn-secondary">Close</button>
+        </div>
+        <div id="audit-events-list" class="flex-col"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      let currentRevisionFilter = 'all';
+      let nextRevNum = 3;
+      let incomingCount = 3;
+      let isLoadingPreview = false;
+      let soundMuted = false;
+      let audioUnlocked = false;
+      let liveStateIndex = 0;
+      const liveStates = [
+        { cls: 'is-live', text: 'Live · Auto-sync <5s', offline: false },
+        { cls: 'is-reconnecting', text: 'Reconnecting… Last updated 13:25', offline: false },
+        { cls: 'is-offline', text: 'Offline · Sync paused', offline: true }
+      ];
+
+      let lastFocusedEl = null;
+
+      let revisions = [
+        { id: 'Rev 1', label: 'Revision 1 \u2013 by Nimali Fernando at 11:42', addendum: false },
+        { id: 'Rev 2', label: 'Revision 2 (Addendum) \u2013 13:10', addendum: true }
+      ];
+
+      let requests = [
+        { id: 'q1', vehicle: 'CAB-1234', advisor: 'Kasun Perera', meal: 'Chicken', status: 'Proceeded', revision: 'Rev 1', addendum: false, time: '10:14', history: [{ event: 'Created', detail: 'Chicken (Pending)', actor: 'Kasun Perera', time: '10:14' }, { event: 'Proceeded', detail: 'Assigned to Rev 1', actor: 'Nimali Fernando', time: '11:42' }] },
+        { id: 'q2', vehicle: 'CAB-1234', advisor: 'Kasun Perera', meal: 'Fish', status: 'Proceeded', revision: 'Rev 1', addendum: false, time: '10:18', history: [{ event: 'Created', detail: 'Fish (Pending)', actor: 'Kasun Perera', time: '10:18' }, { event: 'Proceeded', detail: 'Assigned to Rev 1', actor: 'Nimali Fernando', time: '11:42' }] },
+        { id: 'q3', vehicle: 'KA-5678', advisor: 'Dilani Jayawardena', meal: 'Vegetable', status: 'Proceeded', revision: 'Rev 1', addendum: false, time: '10:35', history: [{ event: 'Created', detail: 'Vegetable (Pending)', actor: 'Dilani Jayawardena', time: '10:35' }, { event: 'Proceeded', detail: 'Assigned to Rev 1', actor: 'Nimali Fernando', time: '11:42' }] },
+        { id: 'q4', vehicle: 'A12-1234', advisor: 'Nuwan Bandara', meal: 'Chicken', status: 'Proceeded', revision: 'Rev 1', addendum: false, time: '10:50', history: [{ event: 'Created', detail: 'Chicken (Pending)', actor: 'Nuwan Bandara', time: '10:50' }, { event: 'Proceeded', detail: 'Assigned to Rev 1', actor: 'Nimali Fernando', time: '11:42' }] },
+        { id: 'q5', vehicle: '56-1234', advisor: 'Dilani Jayawardena', meal: 'Vegetable', status: 'Proceeded', revision: 'Rev 1', addendum: false, time: '11:05', history: [{ event: 'Created', detail: 'Vegetable (Pending)', actor: 'Dilani Jayawardena', time: '11:05' }, { event: 'Proceeded', detail: 'Assigned to Rev 1', actor: 'Nimali Fernando', time: '11:42' }] },
+        { id: 'q6', vehicle: 'YUHA-0001', advisor: 'Nuwan Bandara', meal: 'Chicken', status: 'Proceeded', revision: 'Rev 2', addendum: true, time: '12:40', history: [{ event: 'Created (Addendum)', detail: 'Chicken (Pending)', actor: 'Nuwan Bandara', time: '12:40' }, { event: 'Proceeded', detail: 'Assigned to Rev 2', actor: 'Nimali Fernando', time: '13:10' }] },
+        { id: 'q7', vehicle: 'GUWAN-0001', advisor: 'Kasun Perera', meal: 'Fish', status: 'Pending', revision: '\u2014', addendum: true, time: '13:22', history: [{ event: 'Created (Addendum)', detail: 'Fish (Pending)', actor: 'Kasun Perera', time: '13:22' }] },
+        { id: 'q8', vehicle: 'G-0001', advisor: 'Dilani Jayawardena', meal: 'Chicken', status: 'Pending', revision: '\u2014', addendum: true, time: '13:24', history: [{ event: 'Created (Addendum)', detail: 'Chicken (Pending)', actor: 'Dilani Jayawardena', time: '13:24' }] },
+        { id: 'q9', vehicle: 'WP-0001', advisor: 'Nuwan Bandara', meal: 'Vegetable', status: 'Pending', revision: '\u2014', addendum: true, time: '13:25', history: [{ event: 'Created (Addendum)', detail: 'Vegetable (Pending)', actor: 'Nuwan Bandara', time: '13:25' }] }
+      ];
+
+      let adjustments = [
+        { plate: 'KA-5678', oldVal: 'Chicken · Proceeded', newVal: 'Vegetable · Proceeded', reason: 'Customer requested vegetarian meal at reception desk', officer: 'Nimali Fernando', time: '12:05' }
+      ];
+
+      let adjustingId = null;
+
+      function getMealChip(meal) {
+        if (meal === 'Chicken') {
+          return '<span class="chip chip-chicken"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12h6"/></svg>Chicken</span>';
+        }
+        if (meal === 'Vegetable') {
+          return '<span class="chip chip-veg"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>Vegetable</span>';
+        }
+        return '<span class="chip chip-fish"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/></svg>Fish</span>';
+      }
+
+      function getStatusChip(status) {
+        if (status === 'Pending') {
+          return '<span class="badge badge-pending"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Pending</span>';
+        }
+        if (status === 'Proceeded') {
+          return '<span class="badge badge-proceeded"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Proceeded</span>';
+        }
+        return '<span class="badge badge-cancelled"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Cancelled</span>';
+      }
+
+      function updateSoundButton() {
+        const btn = document.getElementById('sound-toggle-btn');
+        const label = document.getElementById('sound-toggle-label');
+        const onIcon = document.getElementById('sound-icon-on');
+        const offIcon = document.getElementById('sound-icon-off');
+        if (!audioUnlocked) {
+          label.textContent = 'Click anywhere once to enable sound';
+          onIcon.classList.add('hidden');
+          offIcon.classList.remove('hidden');
+          btn.setAttribute('aria-pressed', 'false');
+        } else if (soundMuted) {
+          label.textContent = 'Sound muted';
+          onIcon.classList.add('hidden');
+          offIcon.classList.remove('hidden');
+          btn.setAttribute('aria-pressed', 'true');
+        } else {
+          label.textContent = 'Sound on';
+          onIcon.classList.remove('hidden');
+          offIcon.classList.add('hidden');
+          btn.setAttribute('aria-pressed', 'false');
+        }
+      }
+
+      document.addEventListener('click', function unlockAudioOnce() {
+        if (!audioUnlocked) {
+          audioUnlocked = true;
+          updateSoundButton();
+        }
+      }, { once: true });
+
+      document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+        audioUnlocked = true;
+        soundMuted = !soundMuted;
+        updateSoundButton();
+      });
+
+      function applyLiveState() {
+        const st = liveStates[liveStateIndex];
+        const btn = document.getElementById('live-status-btn');
+        btn.className = 'live-pill ' + st.cls;
+        document.getElementById('live-status-text').textContent = st.text;
+        document.getElementById('offline-banner').classList.toggle('hidden', !st.offline);
+      }
+
+      document.getElementById('live-status-btn').addEventListener('click', () => {
+        liveStateIndex = (liveStateIndex + 1) % liveStates.length;
+        applyLiveState();
+      });
+
+      document.getElementById('retry-sync-btn').addEventListener('click', () => {
+        liveStateIndex = 0;
+        applyLiveState();
+      });
+
+      document.getElementById('preview-skeleton-btn').addEventListener('click', () => {
+        isLoadingPreview = !isLoadingPreview;
+        document.getElementById('preview-skeleton-btn').textContent = isLoadingPreview ? 'Show loaded data' : 'Preview loading';
+        renderAll();
+      });
+
+      function openDialog(el, focusTarget) {
+        lastFocusedEl = document.activeElement;
+        el.classList.remove('hidden');
+        if (focusTarget) focusTarget.focus();
+      }
+
+      function closeDialog(el) {
+        el.classList.add('hidden');
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+          lastFocusedEl = null;
+        }
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const proceedModal = document.getElementById('confirm-proceed-modal');
+          const adjustModal = document.getElementById('adjust-modal');
+          const auditDrawer = document.getElementById('audit-drawer');
+          if (!proceedModal.classList.contains('hidden')) closeDialog(proceedModal);
+          if (!adjustModal.classList.contains('hidden')) closeDialog(adjustModal);
+          if (!auditDrawer.classList.contains('hidden')) closeDialog(auditDrawer);
+        }
+      });
+
+      function renderAll() {
+        const active = requests.filter(r => r.status !== 'Cancelled');
+        const cCount = active.filter(r => r.meal === 'Chicken').length;
+        const vCount = active.filter(r => r.meal === 'Vegetable').length;
+        const fCount = active.filter(r => r.meal === 'Fish').length;
+        const pCount = requests.filter(r => r.status === 'Pending').length;
+        const prCount = requests.filter(r => r.status === 'Proceeded').length;
+
+        document.getElementById('stat-chicken').textContent = cCount;
+        document.getElementById('stat-veg').textContent = vCount;
+        document.getElementById('stat-fish').textContent = fCount;
+        document.getElementById('stat-pending').textContent = pCount;
+        document.getElementById('stat-proceeded').textContent = prCount;
+        document.getElementById('pending-btn-badge').textContent = pCount;
+
+        // Advisor Matrix
+        const advisors = ['Kasun Perera', 'Dilani Jayawardena', 'Nuwan Bandara'];
+        let totC = 0, totV = 0, totF = 0;
+        document.getElementById('advisor-matrix-body').innerHTML = advisors.map(adv => {
+          const rows = active.filter(r => r.advisor === adv);
+          const ac = rows.filter(r => r.meal === 'Chicken').length;
+          const av = rows.filter(r => r.meal === 'Vegetable').length;
+          const af = rows.filter(r => r.meal === 'Fish').length;
+          totC += ac; totV += av; totF += af;
+          return '<tr>' +
+            '<td>' + adv + '</td>' +
+            '<td class="t-mono tabular-nums" style="text-align:right;">' + ac + '</td>' +
+            '<td class="t-mono tabular-nums" style="text-align:right;">' + av + '</td>' +
+            '<td class="t-mono tabular-nums" style="text-align:right;">' + af + '</td>' +
+            '<td class="t-mono tabular-nums" style="text-align:right; color: var(--primary); font-weight:700;">' + (ac + av + af) + '</td>' +
+          '</tr>';
+        }).join('');
+        document.getElementById('advisor-matrix-foot').innerHTML = '<tr>' +
+          '<td style="padding:8px 10px;">Totals</td>' +
+          '<td class="t-mono tabular-nums" style="text-align:right; padding:8px 10px;">' + totC + '</td>' +
+          '<td class="t-mono tabular-nums" style="text-align:right; padding:8px 10px;">' + totV + '</td>' +
+          '<td class="t-mono tabular-nums" style="text-align:right; padding:8px 10px;">' + totF + '</td>' +
+          '<td class="t-mono tabular-nums" style="text-align:right; padding:8px 10px; color: var(--primary);">' + (totC + totV + totF) + '</td>' +
+        '</tr>';
+
+        // Revision Tabs
+        const tabsEl = document.getElementById('revision-tabs');
+        const allTab = '<button type="button" role="tab" aria-selected="' + (currentRevisionFilter === 'all') + '" data-rev="all" class="btn ' + (currentRevisionFilter === 'all' ? 'btn-primary' : 'btn-secondary') + '">All Requests</button>';
+        const revTabs = revisions.map(rev => {
+          const isSel = currentRevisionFilter === rev.id;
+          return '<button type="button" role="tab" aria-selected="' + isSel + '" data-rev="' + rev.id + '" class="btn ' + (isSel ? 'btn-primary' : 'btn-secondary') + '">' + rev.label + '</button>';
+        }).join('');
+        tabsEl.innerHTML = allTab + revTabs;
+
+        const scopedForSub = currentRevisionFilter === 'all' ? active : active.filter(r => r.revision === currentRevisionFilter);
+        const subC = scopedForSub.filter(r => r.meal === 'Chicken').length;
+        const subV = scopedForSub.filter(r => r.meal === 'Vegetable').length;
+        const subF = scopedForSub.filter(r => r.meal === 'Fish').length;
+        document.getElementById('revision-subtitle').textContent = currentRevisionFilter === 'all' ? 'Showing all active requests today' : 'Subtotal for ' + currentRevisionFilter;
+        document.getElementById('revision-subtotal-text').textContent = 'Chicken: ' + subC + ' · Veg: ' + subV + ' · Fish: ' + subF + ' · Total: ' + (subC + subV + subF);
+
+        if (isLoadingPreview) {
+          document.getElementById('requests-table-body').innerHTML = [1, 2, 3, 4].map(() =>
+            '<tr><td colspan="8"><div class="skeleton-bar" style="width: 100%;"></div></td></tr>'
+          ).join('');
+          return;
+        }
+
+        // Repeat meal counts per vehicle
+        const plateCounts = {};
+        active.forEach(r => { plateCounts[r.vehicle] = (plateCounts[r.vehicle] || 0) + 1; });
+
+        // Filters
+        const fVeh = document.getElementById('filter-vehicle').value.trim().toUpperCase();
+        const fAdv = document.getElementById('filter-advisor').value;
+        const fMeal = document.getElementById('filter-meal').value;
+        const fStatus = document.getElementById('filter-status').value;
+
+        const filtered = requests.filter(r => {
+          if (currentRevisionFilter !== 'all' && r.revision !== currentRevisionFilter) return false;
+          if (fVeh && !r.vehicle.includes(fVeh)) return false;
+          if (fAdv && r.advisor !== fAdv) return false;
+          if (fMeal && r.meal !== fMeal) return false;
+          if (fStatus && r.status !== fStatus) return false;
+          return true;
+        });
+
+        document.getElementById('requests-table-body').innerHTML = filtered.map(r => {
+          const isCancelled = r.status === 'Cancelled';
+          const repCount = plateCounts[r.vehicle] || 0;
+          const repeatBadge = repCount > 1 && !isCancelled
+            ? ' <span class="badge badge-repeat">\u00d7' + repCount + '</span>'
+            : '';
+          const addBadge = r.addendum
+            ? '<span class="badge badge-addendum"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Addendum</span>'
+            : '<span class="t-body" style="color: var(--text-muted);">\u2014</span>';
+
+          let actions = '<button type="button" data-audit="' + r.id + '" class="btn btn-secondary">Audit</button>';
+          if (r.status === 'Pending') {
+            actions = '<button type="button" data-cancel-pending="' + r.id + '" class="btn btn-danger">Cancel</button>' + actions;
+          } else if (r.status === 'Proceeded') {
+            actions = '<button type="button" data-adjust="' + r.id + '" class="btn btn-secondary" style="color: var(--primary);">Adjust</button>' + actions;
+          }
+
+          return '<tr>' +
+            '<td style="white-space: nowrap;"><span class="t-plate-table" style="' + (isCancelled ? 'text-decoration: line-through; color: var(--status-cancelled);' : '') + '">' + r.vehicle + '</span>' + repeatBadge + '</td>' +
+            '<td>' + r.advisor + '</td>' +
+            '<td>' + getMealChip(r.meal) + '</td>' +
+            '<td>' + getStatusChip(r.status) + '</td>' +
+            '<td class="t-mono" style="color: var(--text-muted);">' + r.revision + '</td>' +
+            '<td>' + addBadge + '</td>' +
+            '<td class="t-mono tabular-nums" style="color: var(--text-muted);">' + r.time + '</td>' +
+            '<td style="text-align: right; white-space: nowrap;"><div class="row-actions">' + actions + '</div></td>' +
+          '</tr>';
+        }).join('');
+
+        document.getElementById('print-table-body').innerHTML = requests.map(r =>
+          '<tr>' +
+            '<td class="t-mono">' + r.vehicle + '</td>' +
+            '<td>' + r.advisor + '</td>' +
+            '<td>' + r.meal + '</td>' +
+            '<td>' + r.status + '</td>' +
+            '<td class="t-mono">' + r.revision + '</td>' +
+            '<td class="t-mono">' + r.time + '</td>' +
+          '</tr>'
+        ).join('');
+
+        // Adjustments Section
+        document.getElementById('adjustments-list').innerHTML = adjustments.map(a =>
+          '<div class="panel-subtle flex-between" style="padding: 10px 12px;">' +
+            '<div class="flex-row">' +
+              '<span class="t-plate-table">' + a.plate + '</span>' +
+              '<span class="t-body" style="color: var(--text-muted);">' + a.oldVal + ' \u2192 <strong style="color: var(--text);">' + a.newVal + '</strong></span>' +
+              '<span class="t-body">Reason: "' + a.reason + '"</span>' +
+            '</div>' +
+            '<span class="t-mono t-meta tabular-nums" style="color: var(--text-muted);">' + a.officer + ' · ' + a.time + '</span>' +
+          '</div>'
+        ).join('');
+      }
+
+      document.getElementById('revision-tabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-rev]');
+        if (!btn) return;
+        currentRevisionFilter = btn.getAttribute('data-rev');
+        renderAll();
+      });
+
+      ['filter-vehicle', 'filter-advisor', 'filter-meal', 'filter-status'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderAll);
+        document.getElementById(id).addEventListener('change', renderAll);
+      });
+
+      document.getElementById('dismiss-notif-btn').addEventListener('click', () => {
+        document.getElementById('new-request-banner').classList.add('hidden');
+      });
+
+      document.getElementById('close-nothing-btn').addEventListener('click', () => {
+        document.getElementById('nothing-pending-banner').classList.add('hidden');
+      });
+
+      document.getElementById('sim-incoming-btn').addEventListener('click', () => {
+        incomingCount += 1;
+        requests.unshift({
+          id: 'q' + Date.now(),
+          vehicle: 'CAR-8820',
+          advisor: 'Kasun Perera',
+          meal: 'Fish',
+          status: 'Pending',
+          revision: '\u2014',
+          addendum: true,
+          time: '13:28',
+          history: [{ event: 'Created (Addendum)', detail: 'Fish (Pending)', actor: 'Kasun Perera', time: '13:28' }]
+        });
+        document.getElementById('new-request-text').textContent = incomingCount + ' new requests arrived in the last 10s';
+        document.getElementById('new-request-banner').classList.remove('hidden');
+        renderAll();
+      });
+
+      // Mark all as proceeded
+      const confirmModal = document.getElementById('confirm-proceed-modal');
+      document.getElementById('mark-proceeded-btn').addEventListener('click', () => {
+        const pending = requests.filter(r => r.status === 'Pending');
+        if (pending.length === 0) {
+          document.getElementById('nothing-pending-banner').classList.remove('hidden');
+          return;
+        }
+        const pc = pending.filter(r => r.meal === 'Chicken').length;
+        const pv = pending.filter(r => r.meal === 'Vegetable').length;
+        const pf = pending.filter(r => r.meal === 'Fish').length;
+        document.getElementById('proceed-modal-title').textContent = 'Mark ' + pending.length + ' pending ' + (pending.length === 1 ? 'request' : 'requests') + ' as Revision ' + nextRevNum + '?';
+        document.getElementById('proceed-split-box').textContent = 'Chicken: ' + pc + '  |  Vegetable: ' + pv + '  |  Fish: ' + pf;
+        openDialog(confirmModal, document.getElementById('proceed-cancel-btn'));
+      });
+
+      document.getElementById('proceed-cancel-btn').addEventListener('click', () => {
+        closeDialog(confirmModal);
+      });
+
+      document.getElementById('proceed-confirm-btn').addEventListener('click', () => {
+        const revId = 'Rev ' + nextRevNum;
+        requests.forEach(r => {
+          if (r.status === 'Pending') {
+            r.status = 'Proceeded';
+            r.revision = revId;
+            r.history.push({ event: 'Proceeded', detail: 'Assigned to ' + revId, actor: 'Nimali Fernando', time: '13:30' });
+          }
+        });
+        revisions.push({ id: revId, label: 'Revision ' + nextRevNum + ' (Addendum) \u2013 13:30', addendum: true });
+        nextRevNum += 1;
+        closeDialog(confirmModal);
+        renderAll();
+      });
+
+      // Table actions: Cancel Pending, Adjust Proceeded, Audit Drawer
+      const adjustModal = document.getElementById('adjust-modal');
+      const reasonInput = document.getElementById('adjust-reason-input');
+      const charCounter = document.getElementById('adjust-char-counter');
+      const reasonError = document.getElementById('adjust-reason-error');
+
+      reasonInput.addEventListener('input', () => {
+        const len = reasonInput.value.trim().length;
+        charCounter.textContent = len + ' / 5 min';
+        if (len >= 5) {
+          reasonError.classList.add('hidden');
+          reasonInput.classList.remove('input-error');
+        }
+      });
+
+      document.getElementById('requests-table-body').addEventListener('click', (e) => {
+        const cancelBtn = e.target.closest('button[data-cancel-pending]');
+        if (cancelBtn) {
+          const item = requests.find(r => r.id === cancelBtn.getAttribute('data-cancel-pending'));
+          if (item && item.status === 'Pending') {
+            item.status = 'Cancelled';
+            item.history.push({ event: 'Cancelled', detail: 'Pending \u2192 Cancelled', actor: 'Nimali Fernando', time: '13:29' });
+            renderAll();
+          }
+          return;
+        }
+
+        const adjBtn = e.target.closest('button[data-adjust]');
+        if (adjBtn) {
+          const item = requests.find(r => r.id === adjBtn.getAttribute('data-adjust'));
+          if (!item) return;
+          adjustingId = item.id;
+          document.getElementById('adjust-old-plate').textContent = item.vehicle;
+          document.getElementById('adjust-new-plate').textContent = item.vehicle;
+          document.getElementById('adjust-old-meal').textContent = 'Meal: ' + item.meal;
+          document.getElementById('adjust-new-meal').value = item.meal;
+          document.getElementById('adjust-new-status').value = 'Proceeded';
+          reasonInput.value = '';
+          charCounter.textContent = '0 / 5 min';
+          reasonError.classList.add('hidden');
+          reasonInput.classList.remove('input-error');
+          openDialog(adjustModal, reasonInput);
+          return;
+        }
+
+        const auditBtn = e.target.closest('button[data-audit]');
+        if (auditBtn) {
+          const item = requests.find(r => r.id === auditBtn.getAttribute('data-audit'));
+          if (!item) return;
+          document.getElementById('audit-drawer-plate').textContent = item.vehicle + ' · ' + item.advisor;
+          document.getElementById('audit-events-list').innerHTML = item.history.map(h =>
+            '<div class="panel-subtle flex-col" style="gap: 4px; padding: 10px 12px;">' +
+              '<div class="flex-between">' +
+                '<span class="t-label">' + h.event + '</span>' +
+                '<span class="t-mono t-meta tabular-nums" style="color: var(--text-muted);">' + h.time + '</span>' +
+              '</div>' +
+              '<span class="t-body">' + h.detail + '</span>' +
+              '<span class="t-meta" style="color: var(--text-muted);">By: ' + h.actor + '</span>' +
+            '</div>'
+          ).join('');
+          openDialog(document.getElementById('audit-drawer'), document.getElementById('audit-close-btn'));
+        }
+      });
+
+      document.getElementById('adjust-cancel-btn').addEventListener('click', () => {
+        closeDialog(adjustModal);
+      });
+
+      document.getElementById('adjust-save-btn').addEventListener('click', () => {
+        const reason = reasonInput.value.trim();
+        if (reason.length < 5) {
+          reasonError.classList.remove('hidden');
+          reasonInput.classList.add('input-error');
+          reasonInput.focus();
+          return;
+        }
+        const item = requests.find(r => r.id === adjustingId);
+        if (item) {
+          const oldVal = item.meal + ' · ' + item.status;
+          const newMeal = document.getElementById('adjust-new-meal').value;
+          const newStatus = document.getElementById('adjust-new-status').value;
+          const newVal = newMeal + ' · ' + newStatus;
+          item.meal = newMeal;
+          item.status = newStatus;
+          item.history.push({ event: 'Adjusted', detail: oldVal + ' \u2192 ' + newVal + ' (' + reason + ')', actor: 'Nimali Fernando', time: '13:31' });
+          adjustments.unshift({ plate: item.vehicle, oldVal, newVal, reason, officer: 'Nimali Fernando', time: '13:31' });
+          renderAll();
+        }
+        closeDialog(adjustModal);
+      });
+
+      document.getElementById('audit-close-btn').addEventListener('click', () => {
+        closeDialog(document.getElementById('audit-drawer'));
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>

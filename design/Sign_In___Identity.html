@@ -1,0 +1,1370 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In / Identity — Lunch Request Manager</title>
+  <style data-stitch-original-href="35965befd909750b===../../assets/app.css">/* Lunch Request Manager — Offline Compiled Design System Stylesheet */
+/* Zero external requests. Uses bundled OS system fonts for Windows 11 Edge/Chrome. */
+
+:root {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+
+  /* Core Light Palette */
+  --bg: #F6F8F8;
+  --surface: #FFFFFF;
+  --surface-subtle: #F0F3F3;
+  --surface-muted: #E6EBEB;
+  --text: #161A1B;
+  --text-muted: #4A5456;
+  --placeholder: #596364;
+  --border: #C5CED0;
+  --border-strong: #738082;
+
+  /* Brand Primary (Deep Teal) */
+  --primary: #004549;
+  --primary-hover: #0F5E63;
+  --primary-active: #003336;
+  --on-primary: #FFFFFF;
+  --primary-tint: #E2F0F1;
+  --on-primary-tint: #00363A;
+
+  /* Semantic Status Tokens (WCAG AA >= 4.5:1 text) */
+  --status-pending: #853808;
+  --status-pending-bg: #FEF3C7;
+  --status-pending-border: #D97706;
+  --status-proceeded: #14532D;
+  --status-proceeded-bg: #DCFCE7;
+  --status-proceeded-border: #16A34A;
+  --status-cancelled: #374151;
+  --status-cancelled-bg: #F3F4F6;
+  --status-cancelled-border: #9CA3AF;
+  --status-addendum: #581C87;
+  --status-addendum-bg: #F3E8FF;
+  --status-addendum-border: #9333EA;
+  --status-warning: #7C2D12;
+  --status-warning-bg: #FFEDD5;
+  --status-warning-border: #EA580C;
+  --error: #991B1B;
+  --error-bg: #FEE2E2;
+  --error-border: #DC2626;
+
+  /* Fixed Meal Tokens */
+  --meal-chicken: #7C2D12;
+  --meal-chicken-bg: #FFEDD5;
+  --meal-chicken-border: #EA580C;
+  --meal-veg: #14532D;
+  --meal-veg-bg: #DCFCE7;
+  --meal-veg-border: #16A34A;
+  --meal-fish: #1E3A8A;
+  --meal-fish-bg: #DBEAFE;
+  --meal-fish-border: #2563EB;
+
+  /* Radii & Motion */
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --radius-chip: 6px;
+  --duration-fast: 120ms;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Scale (fixed rem, ~1.125 ratio, dense work tool) */
+.t-h1 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.375rem; /* 22px */
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.t-h2 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.t-h3 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.t-body {
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.t-label {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.t-meta {
+  font-family: var(--font-sans);
+  font-size: 0.75rem; /* 12px - tertiary metadata only */
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.t-plate-hero {
+  font-family: var(--font-mono);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-plate-table {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus-visible Ring (2px solid with 2px offset, never removed) */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Layout Shell */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 20px;
+}
+
+.topbar-inner {
+  max-width: 1326px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-control);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.brand-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.25;
+}
+
+.topbar-divider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--border);
+}
+
+.date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.session-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.8125rem;
+}
+
+.main-container {
+  flex: 1;
+  width: 100%;
+  max-width: 1326px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Panels & Cards (1px border, 12px radius, single elevation method) */
+.panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  padding: 16px;
+}
+
+.panel-subtle {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  padding: 14px;
+}
+
+.panel-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-panel);
+  padding: 14px 18px;
+}
+
+/* Buttons (14px minimum text, >=40px hit area, all interaction states) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 8px 16px;
+  border-radius: var(--radius-control);
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+.btn-primary:active:not(:disabled) {
+  background-color: var(--primary-active);
+}
+
+.btn-secondary {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-subtle);
+}
+.btn-secondary:active:not(:disabled) {
+  background-color: var(--surface-muted);
+}
+
+.btn-danger {
+  background-color: var(--surface);
+  color: var(--error);
+  border-color: var(--border);
+}
+.btn-danger:hover:not(:disabled) {
+  background-color: var(--error-bg);
+  border-color: var(--error-border);
+}
+.btn-danger:active:not(:disabled) {
+  background-color: var(--error-bg);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background-color: var(--surface-muted);
+  color: var(--text-muted);
+  border-color: var(--border);
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.btn-loading {
+  min-width: 148px;
+}
+
+/* Form Controls */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 600;
+  color: var(--text);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.4;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
+}
+
+.input-plate {
+  min-height: 50px;
+  font-family: var(--font-mono);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.input-error {
+  border-color: var(--error-border);
+  background-color: var(--error-bg);
+}
+
+/* Badges & Chips (never colour alone: text + icon) */
+.badge,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--radius-chip);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.badge-role {
+  background-color: var(--primary-tint);
+  color: var(--on-primary-tint);
+  border: 1px solid var(--border);
+}
+
+.badge-locked {
+  background-color: var(--surface-muted);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.badge-pending {
+  background-color: var(--status-pending-bg);
+  color: var(--status-pending);
+  border: 1px solid var(--status-pending-border);
+}
+
+.badge-proceeded {
+  background-color: var(--status-proceeded-bg);
+  color: var(--status-proceeded);
+  border: 1px solid var(--status-proceeded-border);
+}
+
+.badge-cancelled {
+  background-color: var(--status-cancelled-bg);
+  color: var(--status-cancelled);
+  border: 1px solid var(--status-cancelled-border);
+  text-decoration: line-through;
+}
+
+.badge-addendum {
+  background-color: var(--status-addendum-bg);
+  color: var(--status-addendum);
+  border: 1px solid var(--status-addendum-border);
+}
+
+.badge-repeat {
+  background-color: var(--primary-tint);
+  color: var(--on-primary-tint);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 6px;
+}
+
+.chip-chicken {
+  background-color: var(--meal-chicken-bg);
+  color: var(--meal-chicken);
+  border: 1px solid var(--meal-chicken-border);
+}
+
+.chip-veg {
+  background-color: var(--meal-veg-bg);
+  color: var(--meal-veg);
+  border: 1px solid var(--meal-veg-border);
+}
+
+.chip-fish {
+  background-color: var(--meal-fish-bg);
+  color: var(--meal-fish);
+  border: 1px solid var(--meal-fish-border);
+}
+
+/* Alerts (full tint, leading icon, label — NO side-stripe borders) */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.alert-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.alert-warning {
+  background-color: var(--status-warning-bg);
+  color: var(--status-warning);
+  border-color: var(--status-warning-border);
+}
+
+.alert-error {
+  background-color: var(--error-bg);
+  color: var(--error);
+  border-color: var(--error-border);
+}
+
+.alert-success {
+  background-color: var(--status-proceeded-bg);
+  color: var(--status-proceeded);
+  border-color: var(--status-proceeded-border);
+}
+
+.alert-addendum {
+  background-color: var(--status-addendum-bg);
+  color: var(--status-addendum);
+  border-color: var(--status-addendum-border);
+}
+
+.alert-info {
+  background-color: var(--surface-subtle);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* Compact CR Status Strip */
+.status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  padding: 10px 16px;
+}
+
+.status-strip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.status-strip-count {
+  font-family: var(--font-mono);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  border-radius: var(--radius-chip);
+}
+
+/* Tables (14px cells, 13px semibold headers, 1.25 row line-height, 40px row action targets) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.data-table thead th {
+  padding: 8px 10px;
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.data-table tbody td {
+  padding: 8px 10px;
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.25;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--surface-subtle);
+}
+
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px; /* 8px spacing between row actions */
+}
+
+/* Meal Picker Cards (>=44x44px hit area) */
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.meal-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 76px;
+  min-width: 44px;
+  padding: 8px 10px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  transition: background-color var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out;
+}
+
+.meal-btn[aria-checked="true"] {
+  border-width: 2px;
+  border-color: var(--primary);
+}
+
+.meal-btn[data-meal="Chicken"][aria-checked="true"] {
+  background-color: var(--meal-chicken-bg);
+  color: var(--meal-chicken);
+}
+
+.meal-btn[data-meal="Vegetable"][aria-checked="true"] {
+  background-color: var(--meal-veg-bg);
+  color: var(--meal-veg);
+}
+
+.meal-btn[data-meal="Fish"][aria-checked="true"] {
+  background-color: var(--meal-fish-bg);
+  color: var(--meal-fish);
+}
+
+.kbd-hint {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 4px;
+  line-height: 1.3;
+  background-color: var(--surface);
+}
+
+/* Numeric PIN Keypad (>=44x44px hit area) */
+.pin-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.pin-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  border: 2px solid var(--border-strong);
+  background-color: var(--surface);
+}
+
+.pin-dot.is-filled {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.pin-dot.is-error {
+  background-color: var(--error);
+  border-color: var(--error);
+}
+
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.keypad-key {
+  min-height: 52px;
+  min-width: 44px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--duration-fast) ease-out;
+}
+
+.keypad-key:hover:not(:disabled) {
+  background-color: var(--surface-subtle);
+}
+
+.keypad-key:active:not(:disabled) {
+  background-color: var(--surface-muted);
+}
+
+.keypad-key-action {
+  background-color: var(--surface-subtle);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Live Indicator States */
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-chip);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.live-pill.is-live {
+  background-color: var(--status-proceeded-bg);
+  color: var(--status-proceeded);
+  border-color: var(--status-proceeded-border);
+}
+
+.live-pill.is-reconnecting {
+  background-color: var(--status-pending-bg);
+  color: var(--status-pending);
+  border-color: var(--status-pending-border);
+}
+
+.live-pill.is-offline {
+  background-color: var(--error-bg);
+  color: var(--error);
+  border-color: var(--error-border);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: currentColor;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.live-pill.is-live .live-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Skeleton Rows (no spinners) */
+.skeleton-bar {
+  height: 14px;
+  border-radius: 4px;
+  background-color: var(--surface-muted);
+}
+
+/* Modals & Drawers */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(22, 26, 27, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 520px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-panel);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(22, 26, 27, 0.45);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.drawer-panel {
+  width: 100%;
+  max-width: 440px;
+  height: 100%;
+  background-color: var(--surface);
+  border-left: 1px solid var(--border-strong);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-control);
+  background-color: var(--status-proceeded-bg);
+  color: var(--status-proceeded);
+  border: 1px solid var(--status-proceeded-border);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Grid & Flex Helpers */
+.hidden { display: none !important; }
+.flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.flex-col { display: flex; flex-direction: column; gap: 8px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.col-5 { grid-column: span 5 / span 5; }
+.col-6 { grid-column: span 6 / span 6; }
+.col-7 { grid-column: span 7 / span 7; }
+.col-8 { grid-column: span 8 / span 8; }
+.col-4 { grid-column: span 4 / span 4; }
+
+@media (max-width: 1024px) {
+  .col-5, .col-6, .col-7, .col-8, .col-4 {
+    grid-column: span 12 / span 12;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Print Rules (A4 Portrait, B&W safe, no nav chrome, repeating headers, unsplit rows) */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  .no-print,
+  .topbar,
+  .toast,
+  .modal-backdrop,
+  .drawer-backdrop {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .panel,
+  .panel-subtle,
+  .panel-primary {
+    border: 1px solid #000000 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border-radius: 0 !important;
+    padding: 8pt !important;
+    margin-bottom: 10pt !important;
+  }
+
+  .badge,
+  .chip,
+  .badge-repeat {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+  }
+
+  .data-table thead {
+    display: table-header-group;
+  }
+
+  .data-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .data-table th,
+  .data-table td {
+    border: 1px solid #666666 !important;
+    color: #000000 !important;
+    background: #FFFFFF !important;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Persistent Top Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Lunch Request Manager</span>
+            <span class="brand-sub">Colombo Service Centre</span>
+          </div>
+
+          <span class="topbar-divider" aria-hidden="true"></span>
+
+          <div class="date-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span class="t-mono tabular-nums">2026-12-09</span>
+            <span class="t-meta">Asia/Colombo</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="session-pill">
+            <span class="t-meta">Session:</span>
+            <strong id="topbar-user-name" class="t-label">Not signed in</strong>
+            <span id="topbar-role-badge" class="badge badge-locked" role="status">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <span>Locked</span>
+            </span>
+          </div>
+          <button id="topbar-switch-btn" type="button" class="btn btn-secondary">Switch user</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Centered Sign-In Workspace -->
+    <main class="main-container" style="justify-content: center;">
+      <div class="grid-12" style="max-width: 960px; width: 100%; margin: 0 auto;">
+
+        <!-- Left Column: Identity Selection -->
+        <section class="panel col-6 flex-col" style="justify-content: space-between; gap: 16px;">
+          <div class="flex-col" style="gap: 14px;">
+            <div class="flex-col" style="gap: 4px;">
+              <h1 class="t-h1">Sign in to your shift</h1>
+              <p class="t-body" style="color: var(--text-muted); margin: 0;">
+                Shared branch workstation. Confirm your name below before logging or processing lunch requests.
+              </p>
+            </div>
+
+            <!-- "Not you?" Shared-PC Pre-selection Notice -->
+            <div class="panel-subtle flex-between" style="padding: 10px 12px;">
+              <div class="flex-row">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span class="t-body">Last user: <strong id="remembered-user-label">Nimali Fernando</strong></span>
+              </div>
+              <button id="not-you-btn" type="button" class="btn btn-secondary" style="min-height: 40px; padding: 6px 12px;">Not you?</button>
+            </div>
+
+            <!-- Branch User Dropdown -->
+            <div class="field-group">
+              <label for="user-select" class="field-label">Active branch user</label>
+              <select id="user-select" class="select">
+                <option value="nimali" data-role="CR Officer" data-pin="true" selected>Nimali Fernando — CR Officer (PIN required)</option>
+                <option value="kasun" data-role="Advisor" data-pin="false">Kasun Perera — Service Advisor (No PIN)</option>
+                <option value="dilani" data-role="Advisor" data-pin="false">Dilani Jayawardena — Service Advisor (No PIN)</option>
+                <option value="nuwan" data-role="Advisor" data-pin="false">Nuwan Bandara — Service Advisor (No PIN)</option>
+                <option value="rohan" data-role="Finance" data-pin="true">Rohan Silva — Finance (PIN required)</option>
+                <option value="tharindu" data-role="Admin" data-pin="true">Tharindu Gamage — Admin (PIN required)</option>
+              </select>
+            </div>
+
+            <!-- Selected Role Summary -->
+            <div class="panel-subtle flex-between" style="padding: 12px;">
+              <div class="flex-col" style="gap: 2px;">
+                <span class="t-meta">Selected role &amp; access</span>
+                <span id="role-access-desc" class="t-body" style="font-weight: 600;">CR Officer — Live counts &amp; batch processing</span>
+              </div>
+              <span id="selected-role-badge" class="badge badge-role" role="status">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <span>CR Officer</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Advisor Direct Sign-In Action OR Demo State Preview -->
+          <div class="flex-col" style="gap: 10px; border-top: 1px solid var(--border); padding-top: 12px;">
+            <div id="advisor-signin-box" class="hidden flex-col" style="gap: 6px;">
+              <button id="advisor-enter-btn" type="button" class="btn btn-primary btn-loading" style="width: 100%; min-height: 44px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line>
+                </svg>
+                <span id="advisor-enter-label">Sign in as Advisor</span>
+              </button>
+              <span class="t-meta" style="text-align: center;">Service Advisors enter directly with no PIN required.</span>
+            </div>
+
+            <div id="pin-state-preview" class="flex-between">
+              <span class="t-meta">Preview PIN state:</span>
+              <div class="flex-row" role="group" aria-label="Preview PIN states">
+                <button type="button" data-preview-state="default" class="btn btn-secondary" style="min-height: 40px; padding: 6px 10px;">Default</button>
+                <button type="button" data-preview-state="wrong" class="btn btn-secondary" style="min-height: 40px; padding: 6px 10px;">Wrong PIN</button>
+                <button type="button" data-preview-state="locked" class="btn btn-secondary" style="min-height: 40px; padding: 6px 10px;">Locked (15:00)</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: 4-Digit PIN Keypad -->
+        <section id="pin-panel" class="panel col-6 flex-col" style="justify-content: space-between; gap: 14px;">
+          <div class="flex-col" style="gap: 12px;">
+            <div class="flex-between">
+              <h2 class="t-h2">Enter 4-digit PIN</h2>
+              <span class="badge badge-locked t-mono">PIN: 1234</span>
+            </div>
+
+            <!-- Masked PIN Dots -->
+            <div class="pin-dots" aria-label="4-digit PIN entry">
+              <span class="pin-dot"></span>
+              <span class="pin-dot"></span>
+              <span class="pin-dot"></span>
+              <span class="pin-dot"></span>
+            </div>
+
+            <!-- Live Feedback Regions -->
+            <div id="alert-wrong-pin" class="alert alert-warning hidden" role="alert" aria-live="assertive">
+              <div class="alert-body">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <span id="wrong-pin-text">Incorrect PIN. 2 attempts remaining.</span>
+              </div>
+            </div>
+
+            <div id="alert-locked" class="alert alert-error hidden" role="alert" aria-live="assertive">
+              <div class="alert-body">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                <span>Too many wrong PINs. Try again in <strong id="lock-countdown" class="t-mono tabular-nums">15:00</strong></span>
+              </div>
+            </div>
+
+            <div id="alert-success" class="alert alert-success hidden" role="status" aria-live="polite">
+              <div class="alert-body">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <span id="success-text">PIN verified.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Numeric Keypad (>=44x44px keys) -->
+          <div class="keypad-grid">
+            <button type="button" class="keypad-key" data-digit="1">1</button>
+            <button type="button" class="keypad-key" data-digit="2">2</button>
+            <button type="button" class="keypad-key" data-digit="3">3</button>
+            <button type="button" class="keypad-key" data-digit="4">4</button>
+            <button type="button" class="keypad-key" data-digit="5">5</button>
+            <button type="button" class="keypad-key" data-digit="6">6</button>
+            <button type="button" class="keypad-key" data-digit="7">7</button>
+            <button type="button" class="keypad-key" data-digit="8">8</button>
+            <button type="button" class="keypad-key" data-digit="9">9</button>
+            <button id="keypad-clear" type="button" class="keypad-key keypad-key-action">Clear</button>
+            <button type="button" class="keypad-key" data-digit="0">0</button>
+            <button id="keypad-backspace" type="button" class="keypad-key keypad-key-action" aria-label="Backspace">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const VALID_PIN = '1234';
+      const MAX_ATTEMPTS = 3;
+      const LOCK_SECONDS = 15 * 60;
+
+      const userSelect = document.getElementById('user-select');
+      const roleAccessDesc = document.getElementById('role-access-desc');
+      const selectedRoleBadge = document.getElementById('selected-role-badge');
+      const advisorBox = document.getElementById('advisor-signin-box');
+      const advisorEnterBtn = document.getElementById('advisor-enter-btn');
+      const advisorEnterLabel = document.getElementById('advisor-enter-label');
+      const pinPanel = document.getElementById('pin-panel');
+      const pinStatePreview = document.getElementById('pin-state-preview');
+      const pinDots = document.querySelectorAll('.pin-dot');
+      const alertWrong = document.getElementById('alert-wrong-pin');
+      const wrongPinText = document.getElementById('wrong-pin-text');
+      const alertLocked = document.getElementById('alert-locked');
+      const lockCountdownEl = document.getElementById('lock-countdown');
+      const alertSuccess = document.getElementById('alert-success');
+      const successText = document.getElementById('success-text');
+      const notYouBtn = document.getElementById('not-you-btn');
+      const rememberedUserLabel = document.getElementById('remembered-user-label');
+      const topbarUserName = document.getElementById('topbar-user-name');
+      const topbarRoleBadge = document.getElementById('topbar-role-badge');
+
+      const roleDescriptions = {
+        'Advisor': 'Service Advisor — Log & edit customer lunch requests',
+        'CR Officer': 'CR Officer — Live counts & batch processing',
+        'Finance': 'Finance — Read-only printable daily records',
+        'Admin': 'Admin — Branch users, PINs & meal settings'
+      };
+
+      let enteredPin = '';
+      let attemptsLeft = MAX_ATTEMPTS;
+      let isLocked = false;
+      let lockRemaining = LOCK_SECONDS;
+      let lockTimer = null;
+
+      try {
+        const saved = localStorage.getItem('lrm_last_user');
+        if (saved && userSelect.querySelector('option[value="' + saved + '"]')) {
+          userSelect.value = saved;
+          rememberedUserLabel.textContent = userSelect.options[userSelect.selectedIndex].text.split(' — ')[0];
+        }
+      } catch (e) {}
+
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      function renderDots() {
+        pinDots.forEach((dot, idx) => {
+          dot.classList.remove('is-filled', 'is-error');
+          if (idx < enteredPin.length) {
+            dot.classList.add(isLocked ? 'is-error' : 'is-filled');
+          }
+        });
+      }
+
+      function hideAlerts() {
+        alertWrong.classList.add('hidden');
+        alertLocked.classList.add('hidden');
+        alertSuccess.classList.add('hidden');
+      }
+
+      function startLockout() {
+        isLocked = true;
+        lockRemaining = LOCK_SECONDS;
+        hideAlerts();
+        alertLocked.classList.remove('hidden');
+        lockCountdownEl.textContent = formatTime(lockRemaining);
+        if (lockTimer) clearInterval(lockTimer);
+        lockTimer = setInterval(() => {
+          lockRemaining = Math.max(0, lockRemaining - 1);
+          lockCountdownEl.textContent = formatTime(lockRemaining);
+          if (lockRemaining === 0) {
+            clearInterval(lockTimer);
+            isLocked = false;
+            attemptsLeft = MAX_ATTEMPTS;
+            hideAlerts();
+            enteredPin = '';
+            renderDots();
+          }
+        }, 1000);
+      }
+
+      function evaluatePin() {
+        if (enteredPin.length < 4) return;
+        if (isLocked) {
+          hideAlerts();
+          alertLocked.classList.remove('hidden');
+          setTimeout(() => { enteredPin = ''; renderDots(); }, 220);
+          return;
+        }
+
+        if (enteredPin === VALID_PIN) {
+          hideAlerts();
+          const opt = userSelect.options[userSelect.selectedIndex];
+          const name = opt.text.split(' — ')[0];
+          const role = opt.getAttribute('data-role');
+          topbarUserName.textContent = name;
+          topbarRoleBadge.className = 'badge badge-role';
+          topbarRoleBadge.querySelector('span').textContent = role;
+          successText.textContent = 'Signed in as ' + name + ' (' + role + ').';
+          alertSuccess.classList.remove('hidden');
+          attemptsLeft = MAX_ATTEMPTS;
+        } else {
+          attemptsLeft -= 1;
+          if (attemptsLeft <= 0) {
+            startLockout();
+          } else {
+            hideAlerts();
+            wrongPinText.textContent = 'Incorrect PIN. ' + attemptsLeft + (attemptsLeft === 1 ? ' attempt' : ' attempts') + ' remaining.';
+            alertWrong.classList.remove('hidden');
+          }
+          setTimeout(() => { enteredPin = ''; renderDots(); }, 280);
+        }
+      }
+
+      function updateSelectedUser() {
+        const opt = userSelect.options[userSelect.selectedIndex];
+        const name = opt.text.split(' — ')[0];
+        const role = opt.getAttribute('data-role');
+        const needsPin = opt.getAttribute('data-pin') === 'true';
+
+        try { localStorage.setItem('lrm_last_user', userSelect.value); } catch (e) {}
+
+        roleAccessDesc.textContent = roleDescriptions[role] || role;
+        selectedRoleBadge.querySelector('span').textContent = role;
+
+        enteredPin = '';
+        renderDots();
+        hideAlerts();
+
+        if (needsPin) {
+          advisorBox.classList.add('hidden');
+          pinPanel.style.opacity = '1';
+          pinPanel.style.pointerEvents = 'auto';
+          pinStatePreview.classList.remove('hidden');
+          if (isLocked) alertLocked.classList.remove('hidden');
+        } else {
+          advisorBox.classList.remove('hidden');
+          advisorEnterLabel.textContent = 'Sign in as ' + name;
+          pinPanel.style.opacity = '0.45';
+          pinPanel.style.pointerEvents = 'none';
+          pinStatePreview.classList.add('hidden');
+        }
+      }
+
+      userSelect.addEventListener('change', updateSelectedUser);
+      notYouBtn.addEventListener('click', () => userSelect.focus());
+
+      advisorEnterBtn.addEventListener('click', () => {
+        const opt = userSelect.options[userSelect.selectedIndex];
+        const name = opt.text.split(' — ')[0];
+        const role = opt.getAttribute('data-role');
+        advisorEnterBtn.disabled = true;
+        advisorEnterLabel.textContent = 'Saving…';
+        setTimeout(() => {
+          advisorEnterBtn.disabled = false;
+          advisorEnterLabel.textContent = 'Sign in as ' + name;
+          topbarUserName.textContent = name;
+          topbarRoleBadge.className = 'badge badge-role';
+          topbarRoleBadge.querySelector('span').textContent = role;
+        }, 250);
+      });
+
+      document.querySelectorAll('.keypad-key[data-digit]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (enteredPin.length >= 4) return;
+          enteredPin += btn.getAttribute('data-digit');
+          renderDots();
+          if (enteredPin.length === 4) evaluatePin();
+        });
+      });
+
+      document.getElementById('keypad-clear').addEventListener('click', () => {
+        enteredPin = '';
+        renderDots();
+        if (!isLocked) hideAlerts();
+      });
+
+      document.getElementById('keypad-backspace').addEventListener('click', () => {
+        enteredPin = enteredPin.slice(0, -1);
+        renderDots();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (document.activeElement === userSelect) return;
+        const opt = userSelect.options[userSelect.selectedIndex];
+        if (opt.getAttribute('data-pin') !== 'true') return;
+        if (e.key >= '0' && e.key <= '9' && enteredPin.length < 4) {
+          enteredPin += e.key;
+          renderDots();
+          if (enteredPin.length === 4) evaluatePin();
+        } else if (e.key === 'Backspace') {
+          enteredPin = enteredPin.slice(0, -1);
+          renderDots();
+        } else if (e.key === 'Escape') {
+          enteredPin = '';
+          renderDots();
+        }
+      });
+
+      document.querySelectorAll('[data-preview-state]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const state = btn.getAttribute('data-preview-state');
+          if (lockTimer) clearInterval(lockTimer);
+          isLocked = false;
+          attemptsLeft = MAX_ATTEMPTS;
+          enteredPin = '';
+          hideAlerts();
+          renderDots();
+
+          if (state === 'wrong') {
+            attemptsLeft = 2;
+            enteredPin = '9999';
+            renderDots();
+            wrongPinText.textContent = 'Incorrect PIN. 2 attempts remaining.';
+            alertWrong.classList.remove('hidden');
+          } else if (state === 'locked') {
+            startLockout();
+          }
+        });
+      });
+
+      updateSelectedUser();
+    })();
+  </script>
+
+
+</body></html>
